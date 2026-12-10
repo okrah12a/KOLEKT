@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Group — Kolekt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'electric-indigo': '#635BDB',
+            'fresh-teal': '#16B89A',
+            'warm-amber': '#FFB547',
+            'coral-pink': '#FF718B',
+            'soft-lavender': '#F5F5FC',
+            'midnight-navy': '#24243B',
+            'muted-text': '#77778D',
+            'border-subtle': '#E7E7F0',
+            'primary': '#635BDB',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#544BCB',
+            'primary-container': '#E3DFFF',
+            'on-primary-container': '#23099D',
+            'success': '#16B89A',
+            'on-success': '#002019',
+            'success-container': '#E6FAF5',
+            'on-success-container': '#005142',
+            'warning': '#FFB547',
+            'on-warning': '#291800',
+            'warning-container': '#FFF4E0',
+            'on-warning-container': '#633F00',
+            'accent': '#FF718B',
+            'on-accent': '#24243B',
+            'accent-container': '#FFE8ED',
+            'on-accent-container': '#93000A',
+            'error': '#DE3730',
+            'on-error': '#070707',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#93000A',
+            'surface': '#F5F5FC',
+            'on-surface': '#24243B',
+            'on-surface-variant': '#6B6B80',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F9F9FD',
+            'surface-container': '#EFEFF9',
+            'surface-container-high': '#E7E7F0',
+            'outline': '#77778D',
+            'outline-variant': '#E7E7F0',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:w-[260px] lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-2 py-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </span>
+          <span class="font-headline text-title-lg">Kolekt</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            Dashboard
+          </a>
+          <a href="../my-groups/MyGroups.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="users" class="w-5 h-5"></i>
+            My Groups
+          </a>
+          <a href="../create-group/CreateGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+            Create Group
+          </a>
+          <a href="../join-group/JoinGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+            Join Group
+          </a>
+          <a href="../transactions/Transactions.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="receipt" class="w-5 h-5"></i>
+            Transactions
+          </a>
+          <a href="../notifications/Notifications.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            Notifications
+          </a>
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="settings" class="w-5 h-5"></i>
+            Profile &amp; Settings
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+        <p class="font-label text-label-lg text-on-surface">Welcome to Kolekt</p>
+        <p class="font-body text-body-sm text-on-surface-variant mt-1">Create a group to start collecting together.</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../landing/index.html" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </a>
+          <span class="font-headline text-title-lg">Create Group</span>
+        </div>
+
+        <a href="../notifications/Notifications.html" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+        </a>
+      </header>
+
+      <main class="flex-1 max-w-3xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Progress Header -->
+        <section id="wizard-progress" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span id="step-label" class="font-label text-label-lg text-primary">Step 1 of 6 — Group Information</span>
+            <span id="step-pct" class="font-label text-label-md text-on-surface-variant tabular-nums">17%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+            <div id="step-bar" class="h-full rounded-full bg-primary transition-all duration-surface-enter" style="width:17%"></div>
+          </div>
+        </section>
+
+        <!-- Wizard Form -->
+        <section id="wizard-card" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+
+          <!-- Step 1 -->
+          <div id="step-1" class="step-panel flex flex-col gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-md">Tell us about your group</h1>
+              <p class="font-body text-body-md text-on-surface-variant">Give your collection a clear name and purpose so members know what they're contributing to.</p>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md">Group name *</span>
+              <input id="cg-name" type="text" placeholder="e.g., Lagos Tech Summit Trip" required class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md">Description</span>
+              <textarea id="cg-desc" rows="3" placeholder="What are you collecting for?" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md">Group category</span>
+                <select id="cg-cat" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest focus:border-primary focus:outline-none">
+                  <option value="Trips & Events">Trips &amp; Events</option>
+                  <option value="Clubs & Associations">Clubs &amp; Associations</option>
+                  <option value="Family & Friends">Family &amp; Friends</option>
+                  <option value="Workplace">Workplace</option>
+                  <option value="Community Project">Community Project</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md">Optional cover image</span>
+                <input id="cg-image" type="file" accept="image/*" class="w-full px-3 py-2.5 rounded-md border border-outline-variant bg-surface-container-low text-body-sm">
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="step-2" class="step-panel hidden flex flex-col gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-md">Set your financial target</h1>
+              <p class="font-body text-body-md text-on-surface-variant">Nigerian Naira (₦) is selected by default. You can choose any supported currency.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md">Currency *</span>
+                <select id="cg-currency" onchange="recalcEqual()" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest">
+                  <option value="₦">NGN (₦)</option>
+                  <option value="$">USD ($)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="GH₵">GHS (GH₵)</option>
+                  <option value="KSh">KES (KSh)</option>
+                </select>
+              </label>
+
+              <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md">Target amount *</span>
+                <input id="cg-target" type="number" min="1" placeholder="Enter your target amount" oninput="recalcEqual()" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest tabular-nums">
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div id="step-3" class="step-panel hidden flex flex-col gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-md">How should members contribute?</h1>
+              <p class="font-body text-body-md text-on-surface-variant">Split the target equally or assign custom amounts per member.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <button type="button" id="opt-equal" onclick="setSplitMode('equal')" class="p-gutter-md rounded-lg border-2 border-primary bg-primary-container/30 text-left flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md">Equal Contributions</span>
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-primary"></i>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Divide the target equally among planned members.</p>
+              </button>
+
+              <button type="button" id="opt-custom" onclick="setSplitMode('custom')" class="p-gutter-md rounded-lg border border-outline-variant bg-surface-container-lowest text-left flex flex-col gap-gutter-xs hover:border-primary">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md">Custom Contributions</span>
+                  <i data-lucide="sliders" class="w-5 h-5 text-on-surface-variant"></i>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Assign different amounts to individual members.</p>
+              </button>
+            </div>
+
+            <div id="equal-box" class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md">Planned number of members</span>
+                <input id="cg-members" type="number" min="2" placeholder="Enter number of members" oninput="recalcEqual()" class="w-full sm:w-48 px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-lowest tabular-nums">
+              </label>
+              <p class="font-body text-body-md">Each member contributes: <strong id="per-member-display" class="font-headline text-primary tabular-nums">—</strong></p>
+            </div>
+
+            <div id="custom-box" class="hidden p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-2">
+                <i data-lucide="info" class="w-5 h-5 text-primary"></i>
+                <p class="font-label text-label-lg">Custom contribution amounts</p>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Individual contribution amounts can be assigned when members have joined the group. You can continue with this contribution structure and configure the amounts in the group workspace.</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div id="step-4" class="step-panel hidden flex flex-col gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-md">Collection schedule</h1>
+              <p class="font-body text-body-md text-on-surface-variant">Set start and deadline dates so reminders can be scheduled.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md">Start date</span>
+                <input id="cg-start" type="date" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md">Payment deadline *</span>
+                <input id="cg-deadline" type="date" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md">Contribution frequency</span>
+              <select id="cg-freq" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest">
+                <option value="One-time target">One-time target</option>
+                <option value="Weekly installments">Weekly installments</option>
+                <option value="Monthly installments">Monthly installments</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Step 5 -->
+          <div id="step-5" class="step-panel hidden flex flex-col gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-md">Group preferences</h1>
+              <p class="font-body text-body-md text-on-surface-variant">Control transparency, group chat, and automated reminders.</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <label class="p-gutter-md rounded-lg border border-outline-variant flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <p class="font-label text-label-lg">Show individual contributions to members</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Members can see who has paid and who is pending.</p>
+                </div>
+                <input id="cg-visibility" type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+              </label>
+
+              <label class="p-gutter-md rounded-lg border border-outline-variant flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <p class="font-label text-label-lg">Enable group chat</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Every member who joins can access the group chat.</p>
+                </div>
+                <input id="cg-chat" type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+              </label>
+
+              <label class="p-gutter-md rounded-lg border border-outline-variant flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <p class="font-label text-label-lg">Automatic payment reminders</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Send reminders before and on the payment deadline.</p>
+                </div>
+                <input id="cg-reminders" type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div id="step-6" class="step-panel hidden flex flex-col gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-md">Review and create group</h1>
+              <p class="font-body text-body-md text-on-surface-variant">Review your collection details before creating your group.</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Group Name</p>
+                <p id="rev-name" class="font-title text-title-md">—</p>
+              </div>
+
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Category</p>
+                <p id="rev-cat" class="font-title text-title-md">—</p>
+              </div>
+
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Financial Target</p>
+                <p id="rev-target" class="font-title text-title-md text-primary tabular-nums">—</p>
+              </div>
+
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Contribution Structure</p>
+                <p id="rev-split" class="font-title text-title-md">—</p>
+              </div>
+
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Deadline</p>
+                <p id="rev-deadline" class="font-title text-title-md">—</p>
+              </div>
+
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Contribution Frequency</p>
+                <p id="rev-frequency" class="font-title text-title-md">—</p>
+              </div>
+
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Group Chat</p>
+                <p id="rev-chat" class="font-title text-title-md">—</p>
+              </div>
+
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Payment Reminders</p>
+                <p id="rev-reminders" class="font-title text-title-md">—</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error / Integration Message -->
+          <div id="wizard-error" role="alert" class="hidden p-3 rounded-md bg-accent-container text-on-accent-container font-body text-body-sm"></div>
+
+          <!-- Wizard Controls -->
+          <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+            <button type="button" id="btn-back" onclick="prevStep()" class="hidden px-gutter-lg py-3 rounded-md border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-label-lg">
+              Back
+            </button>
+
+            <div class="ml-auto flex items-center gap-gutter-sm">
+              <button type="button" id="btn-next" onclick="nextStep()" class="px-gutter-lg py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+                Continue
+              </button>
+
+              <button type="button" id="btn-create" onclick="createGroup()" class="hidden px-gutter-lg py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+                Create Group
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-2 grid grid-cols-5 gap-1" aria-label="Mobile navigation">
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">Home</span>
+      </a>
+      <a href="../my-groups/MyGroups.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">Groups</span>
+      </a>
+      <a href="../create-group/CreateGroup.html" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">Create</span>
+      </a>
+      <a href="../transactions/Transactions.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="receipt" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">History</span>
+      </a>
+      <a href="../profile/ProfileSettings.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let step = 1;
+    let splitMode = 'equal';
+
+    const stepTitles = [
+      'Group Information',
+      'Financial Target',
+      'Contribution Structure',
+      'Schedule',
+      'Group Preferences',
+      'Review and Create'
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      recalcEqual();
+    });
+
+    function updateStepUI() {
+      document.querySelectorAll('.step-panel').forEach((el, idx) => {
+        el.classList.toggle('hidden', idx + 1 !== step);
+      });
+
+      const pct = Math.round((step / 6) * 100);
+
+      document.getElementById('step-label').textContent =
+        `Step ${step} of 6 — ${stepTitles[step - 1]}`;
+
+      document.getElementById('step-pct').textContent = pct + '%';
+      document.getElementById('step-bar').style.width = pct + '%';
+
+      document.getElementById('btn-back').classList.toggle('hidden', step === 1);
+      document.getElementById('btn-next').classList.toggle('hidden', step === 6);
+      document.getElementById('btn-create').classList.toggle('hidden', step !== 6);
+
+      if (step === 6) populateReview();
+    }
+
+    function showError(message) {
+      const error = document.getElementById('wizard-error');
+      error.textContent = message;
+      error.classList.remove('hidden');
+    }
+
+    function clearError() {
+      document.getElementById('wizard-error').classList.add('hidden');
+    }
+
+    function nextStep() {
+      clearError();
+
+      if (step === 1 && !document.getElementById('cg-name').value.trim()) {
+        showError('Please enter a group name before continuing.');
+        return;
+      }
+
+      if (step === 2) {
+        const target = Number(document.getElementById('cg-target').value);
+
+        if (!Number.isFinite(target) || target <= 0) {
+          showError('Please enter a valid financial target.');
+          return;
+        }
+      }
+
+      if (step === 3 && splitMode === 'equal') {
+        const members = Number(document.getElementById('cg-members').value);
+
+        if (!Number.isInteger(members) || members < 2) {
+          showError('Please enter a planned member count of at least 2.');
+          return;
+        }
+      }
+
+      if (step === 4) {
+        const start = document.getElementById('cg-start').value;
+        const deadline = document.getElementById('cg-deadline').value;
+
+        if (!deadline) {
+          showError('Please select a payment deadline.');
+          return;
+        }
+
+        if (start && deadline < start) {
+          showError('The payment deadline cannot be earlier than the start date.');
+          return;
+        }
+      }
+
+      if (step < 6) {
+        step++;
+        updateStepUI();
+      }
+    }
+
+    function prevStep() {
+      clearError();
+
+      if (step > 1) {
+        step--;
+        updateStepUI();
+      }
+    }
+
+    function setSplitMode(mode) {
+      splitMode = mode;
+
+      document.getElementById('equal-box').classList.toggle('hidden', mode !== 'equal');
+      document.getElementById('custom-box').classList.toggle('hidden', mode !== 'custom');
+
+      const equalButton = document.getElementById('opt-equal');
+      const customButton = document.getElementById('opt-custom');
+
+      equalButton.classList.toggle('border-2', mode === 'equal');
+      equalButton.classList.toggle('border-primary', mode === 'equal');
+      equalButton.classList.toggle('bg-primary-container/30', mode === 'equal');
+      equalButton.classList.toggle('border', mode !== 'equal');
+
+      customButton.classList.toggle('border-2', mode === 'custom');
+      customButton.classList.toggle('border-primary', mode === 'custom');
+      customButton.classList.toggle('bg-primary-container/30', mode === 'custom');
+      customButton.classList.toggle('border', mode !== 'custom');
+    }
+
+    function recalcEqual() {
+      const currency = document.getElementById('cg-currency').value;
+      const target = Number(document.getElementById('cg-target').value) || 0;
+      const members = Number(document.getElementById('cg-members').value);
+
+      const display = document.getElementById('per-member-display');
+
+      if (!Number.isInteger(members) || members < 2 || target <= 0) {
+        display.textContent = '—';
+        return;
+      }
+
+      const each = target / members;
+
+      display.textContent = currency + each.toLocaleString(undefined, {
+        maximumFractionDigits: 2
+      });
+    }
+
+    function populateReview() {
+      const currency = document.getElementById('cg-currency').value;
+      const target = Number(document.getElementById('cg-target').value) || 0;
+      const members = Number(document.getElementById('cg-members').value);
+
+      document.getElementById('rev-name').textContent =
+        document.getElementById('cg-name').value.trim() || '—';
+
+      document.getElementById('rev-cat').textContent =
+        document.getElementById('cg-cat').value;
+
+      document.getElementById('rev-target').textContent =
+        currency + target.toLocaleString();
+
+      document.getElementById('rev-split').textContent =
+        splitMode === 'equal'
+          ? `${currency}${(target / members).toLocaleString(undefined, { maximumFractionDigits: 2 })} per member`
+          : 'Custom per-member amounts';
+
+      document.getElementById('rev-deadline').textContent =
+        document.getElementById('cg-deadline').value || 'Not set';
+
+      document.getElementById('rev-frequency').textContent =
+        document.getElementById('cg-freq').value;
+
+      document.getElementById('rev-chat').textContent =
+        document.getElementById('cg-chat').checked ? 'Enabled' : 'Disabled';
+
+      document.getElementById('rev-reminders').textContent =
+        document.getElementById('cg-reminders').checked ? 'Enabled' : 'Disabled';
+    }
+
+    function createGroup() {
+      clearError();
+
+      showError(
+        'Your group details are ready for submission. Group creation and unique group-code generation will become available when the backend is connected. No group has been created yet.'
+      );
+    }
+  </script>
+</body>
+</html>

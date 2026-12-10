@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Details &amp; Chat — Kolekt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'electric-indigo': '#635BDB',
+            'fresh-teal': '#16B89A',
+            'warm-amber': '#FFB547',
+            'coral-pink': '#FF718B',
+            'soft-lavender': '#F5F5FC',
+            'midnight-navy': '#24243B',
+            'muted-text': '#77778D',
+            'border-subtle': '#E7E7F0',
+            'primary': '#635BDB',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#544BCB',
+            'primary-container': '#E3DFFF',
+            'on-primary-container': '#23099D',
+            'success': '#16B89A',
+            'on-success-container': '#005142',
+            'success-container': '#E6FAF5',
+            'warning': '#FFB547',
+            'warning-container': '#FFF4E0',
+            'accent': '#FF718B',
+            'surface': '#F5F5FC',
+            'on-surface': '#24243B',
+            'on-surface-variant': '#6B6B80',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F9F9FD',
+            'surface-container': '#EFEFF9',
+            'surface-container-high': '#E7E7F0',
+            'outline': '#77778D',
+            'outline-variant': '#E7E7F0',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:w-[260px] lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex-col justify-between p-gutter-md">
+
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-2 py-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">Kolekt</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="../my-groups/MyGroups.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <i data-lucide="users" class="w-5 h-5"></i>
+            <span>My Groups</span>
+          </a>
+
+          <a href="../create-group/CreateGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+            <span>Create Group</span>
+          </a>
+
+          <a href="../join-group/JoinGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+            <span>Join Group</span>
+          </a>
+
+          <a href="../transactions/Transactions.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="receipt" class="w-5 h-5"></i>
+            <span>Transactions</span>
+          </a>
+
+          <a href="../notifications/Notifications.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            <span>Notifications</span>
+          </a>
+
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+            <i data-lucide="settings" class="w-5 h-5"></i>
+            <span>Profile &amp; Settings</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <div class="px-3 py-3 rounded-lg bg-surface-container-low border border-outline-variant">
+        <p class="font-label text-label-md text-on-surface">Collect together.</p>
+        <p class="font-body text-body-sm text-on-surface-variant mt-1">Stay accountable.</p>
+      </div>
+
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+
+      <!-- Header -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../my-groups/MyGroups.html" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-label text-label-md shrink-0">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>My Groups</span>
+          </a>
+
+          <span class="text-outline-variant">/</span>
+          <span class="font-headline text-title-md text-on-surface truncate">Group Details</span>
+        </div>
+
+        <a href="../my-groups/MyGroups.html" class="px-gutter-md py-2 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md shrink-0">
+          Back to Groups
+        </a>
+
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Group Header Card -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-16 h-16 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <i data-lucide="users" class="w-8 h-8"></i>
+              </div>
+
+              <div>
+                <h1 class="font-headline text-headline-md text-on-surface">Group Details</h1>
+                <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+                  Group information, contributions and conversations will appear here.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="../create-group/CreateGroup.html" class="px-3 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Create a Group
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Tabs -->
+          <div role="tablist" aria-label="Group workspace sections" class="flex items-center gap-gutter-sm border-b border-outline-variant overflow-x-auto pt-gutter-xs">
+
+            <button type="button" role="tab" aria-selected="true" onclick="switchTab('overview', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-primary text-primary font-label text-label-lg whitespace-nowrap">
+              Overview
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab('members', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap">
+              Members
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab('contributions', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap">
+              Contributions
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab('chat', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap inline-flex items-center gap-1.5">
+              <span>Group Chat</span>
+            </button>
+
+          </div>
+        </section>
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="panel-overview" class="gd-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+
+          <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+
+              <div class="p-gutter-md rounded-lg bg-surface-container-low">
+                <p class="font-body text-body-sm text-on-surface-variant">Financial Target</p>
+                <p class="font-headline text-headline-sm text-on-surface mt-1">—</p>
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-success-container/60">
+                <p class="font-body text-body-sm text-on-success-container">Total Collected</p>
+                <p class="font-headline text-headline-sm text-on-success-container mt-1">—</p>
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-warning-container/60">
+                <p class="font-body text-body-sm text-on-warning-container">Outstanding</p>
+                <p class="font-headline text-headline-sm text-on-warning-container mt-1">—</p>
+              </div>
+
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface">Collection Progress</span>
+                <span class="font-label text-label-lg text-on-surface-variant">—</span>
+              </div>
+
+              <div class="w-full h-3.5 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-success" style="width: 0%"></div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Progress will update as group contributions are recorded.
+              </p>
+            </div>
+
+            <div class="border-t border-outline-variant pt-gutter-lg">
+              <h2 class="font-title text-title-md text-on-surface mb-gutter-xs">About this group</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Group description and other information will appear here once a group has been created or joined.
+              </p>
+            </div>
+
+            <div class="flex flex-col items-center text-center py-gutter-lg gap-gutter-sm">
+              <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
+                <i data-lucide="users" class="w-6 h-6"></i>
+              </div>
+              <p class="font-title text-title-md text-on-surface">Your group workspace is ready</p>
+              <p class="font-body text-body-sm text-on-surface-variant max-w-md">
+                Create a group or join an existing one to see its target, members and contribution progress.
+              </p>
+              <a href="../my-groups/MyGroups.html" class="text-primary font-label text-label-md hover:underline mt-1">
+                Go to My Groups
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Contribution Summary -->
+          <div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface">Your Contribution</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-1">
+                Your assigned contribution will appear here when you join a group.
+              </p>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+              <p class="font-body text-body-sm text-on-surface-variant">Assigned Amount</p>
+              <p class="font-headline text-headline-sm text-on-surface">—</p>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+              <p class="font-body text-body-sm text-on-surface-variant">Payment Status</p>
+              <p class="font-label text-label-lg text-on-surface-variant">No payment records yet</p>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+              <p class="font-label text-label-md text-on-surface-variant">Group Actions</p>
+
+              <button type="button" disabled class="w-full py-2.5 rounded-md bg-surface-container text-on-surface-variant font-label text-label-md opacity-60 cursor-not-allowed">
+                Pay Contribution
+              </button>
+
+              <button type="button" disabled class="w-full py-2.5 rounded-md border border-outline-variant text-on-surface-variant font-label text-label-md opacity-60 cursor-not-allowed">
+                Edit Group Details
+              </button>
+
+            </div>
+          </div>
+
+        </section>
+
+        <!-- TAB 2: MEMBERS -->
+        <section id="panel-members" class="gd-panel hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface">Group Members</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">Members who join this group will appear here.</p>
+            </div>
+          </div>
+
+          <div class="py-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+            <div class="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center">
+              <i data-lucide="user-round-plus" class="w-7 h-7"></i>
+            </div>
+
+            <h3 class="font-title text-title-md text-on-surface">No members to display</h3>
+
+            <p class="font-body text-body-sm text-on-surface-variant max-w-sm">
+              When people create or join a group, their membership details will appear in this section.
+            </p>
+
+            <a href="../my-groups/MyGroups.html" class="text-primary font-label text-label-md hover:underline mt-1">
+              Go to My Groups
+            </a>
+          </div>
+
+        </section>
+
+        <!-- TAB 3: CONTRIBUTIONS -->
+        <section id="panel-contributions" class="gd-panel hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg overflow-x-auto">
+
+          <h2 class="font-title text-title-lg text-on-surface mb-1">Contribution Records</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mb-gutter-md">
+            Payments and outstanding contributions will be listed here.
+          </p>
+
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="border-b border-outline-variant text-body-sm text-on-surface-variant">
+                <th class="py-3 font-label">Member</th>
+                <th class="py-3 font-label">Paid</th>
+                <th class="py-3 font-label">Outstanding</th>
+                <th class="py-3 font-label">Reference</th>
+                <th class="py-3 font-label">Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td colspan="5" class="py-gutter-xl text-center">
+                  <div class="flex flex-col items-center gap-gutter-sm">
+                    <i data-lucide="receipt" class="w-8 h-8 text-on-surface-variant"></i>
+                    <p class="font-title text-title-md text-on-surface">No contribution records yet</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">
+                      Payment records will appear here when group members make contributions.
+                    </p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+        </section>
+
+        <!-- TAB 4: GROUP CHAT -->
+        <section id="panel-chat" class="gd-panel hidden bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
+
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Group Chat</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">
+                Messages from group members will appear here.
+              </p>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="p-gutter-lg flex flex-col gap-gutter-md min-h-[320px] bg-surface-container-low">
+
+            <div id="chat-empty" class="flex p-gutter-xl text-center flex-col items-center gap-gutter-sm min-h-[320px] justify-center">
+              <div class="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center">
+                <i data-lucide="message-square" class="w-7 h-7"></i>
+              </div>
+
+              <p class="font-title text-title-md text-on-surface">No messages yet</p>
+
+              <p class="font-body text-body-sm text-on-surface-variant max-w-sm">
+                Group conversations will appear here once you create or join a group.
+              </p>
+            </div>
+
+          </div>
+
+          <form onsubmit="handleChatSubmit(event)" class="p-gutter-md border-t border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm">
+
+            <input
+              id="chat-input"
+              type="text"
+              disabled
+              placeholder="Join a group to start chatting..."
+              class="flex-1 px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-low text-on-surface opacity-70 cursor-not-allowed"
+            >
+
+            <button
+              type="submit"
+              disabled
+              class="px-gutter-md py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-1.5 opacity-50 cursor-not-allowed"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send</span>
+            </button>
+
+          </form>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-2 grid grid-cols-5 gap-1" aria-label="Mobile navigation">
+
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">Home</span>
+      </a>
+
+      <a href="../my-groups/MyGroups.html" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">Groups</span>
+      </a>
+
+      <a href="../create-group/CreateGroup.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">Create</span>
+      </a>
+
+      <a href="../transactions/Transactions.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="receipt" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">History</span>
+      </a>
+
+      <a href="../profile/ProfileSettings.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span class="font-label text-label-md">Profile</span>
+      </a>
+
+    </nav>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.gd-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+
+      const selectedPanel = document.getElementById('panel-' + id);
+
+      if (selectedPanel) {
+        selectedPanel.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.gd-tab').forEach(tab => {
+        tab.classList.remove('border-primary', 'text-primary');
+        tab.classList.add('border-transparent', 'text-on-surface-variant');
+        tab.setAttribute('aria-selected', 'false');
+      });
+
+      btn.classList.remove('border-transparent', 'text-on-surface-variant');
+      btn.classList.add('border-primary', 'text-primary');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    function handleChatSubmit(event) {
+      event.preventDefault();
+    }
+  </script>
+
+</body>
+</html>

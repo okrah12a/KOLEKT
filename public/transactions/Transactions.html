@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions — Kolekt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'electric-indigo': '#635BDB',
+            'fresh-teal': '#16B89A',
+            'warm-amber': '#FFB547',
+            'coral-pink': '#FF718B',
+            'soft-lavender': '#F5F5FC',
+            'midnight-navy': '#24243B',
+            'muted-text': '#77778D',
+            'border-subtle': '#E7E7F0',
+            'primary': '#635BDB',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#544BCB',
+            'primary-container': '#E3DFFF',
+            'on-primary-container': '#23099D',
+            'success': '#16B89A',
+            'on-success': '#002019',
+            'success-container': '#E6FAF5',
+            'on-success-container': '#005142',
+            'warning': '#FFB547',
+            'on-warning': '#291800',
+            'warning-container': '#FFF4E0',
+            'on-warning-container': '#633F00',
+            'accent': '#FF718B',
+            'on-accent': '#24243B',
+            'accent-container': '#FFE8ED',
+            'on-accent-container': '#93000A',
+            'error': '#DE3730',
+            'on-error': '#070707',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#93000A',
+            'surface': '#F5F5FC',
+            'on-surface': '#24243B',
+            'on-surface-variant': '#6B6B80',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F9F9FD',
+            'surface-container': '#EFEFF9',
+            'surface-container-high': '#E7E7F0',
+            'outline': '#77778D',
+            'outline-variant': '#E7E7F0',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:w-[260px] lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex-col p-gutter-md">
+
+      <div class="flex flex-col gap-gutter-lg">
+
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-2 py-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">Kolekt</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="../my-groups/MyGroups.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            <span>My Groups</span>
+          </a>
+
+          <a href="../create-group/CreateGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Create Group</span>
+          </a>
+
+          <a href="../join-group/JoinGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="key-round" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Join Group</span>
+          </a>
+
+          <a href="Transactions.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Transactions</span>
+          </a>
+
+          <a href="../notifications/Notifications.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Notifications</span>
+          </a>
+
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Profile &amp; Settings</span>
+          </a>
+
+        </nav>
+      </div>
+
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+
+      <!-- Header -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../landing/index.html" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <span class="font-headline text-title-lg text-on-surface">Transactions</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../notifications/Notifications.html" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+
+          <a href="../profile/ProfileSettings.html" aria-label="Profile and settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-primary hover:bg-surface-container">
+            <i data-lucide="user-round" class="w-5 h-5" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface">Transaction History</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Track your group contributions, monitor payment status, and access receipts.
+          </p>
+        </div>
+
+        <!-- Search and Filters -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col md:flex-row items-stretch md:items-center justify-between gap-gutter-md">
+
+          <div class="relative flex-1 max-w-md flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true"></i>
+
+            <input
+              id="tx-search"
+              oninput="filterTx()"
+              type="search"
+              placeholder="Search reference or group..."
+              class="w-full pl-9 pr-3 py-2 rounded-md border border-outline-variant bg-surface-container-low text-on-surface text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <select
+              id="tx-status"
+              onchange="filterTx()"
+              class="px-3 py-2 rounded-md border border-outline-variant bg-surface-container-low text-on-surface text-body-md"
+            >
+              <option value="all">All Statuses</option>
+              <option value="success">Successful</option>
+              <option value="pending">Pending</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+
+        </section>
+
+        <!-- Transactions Table -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-x-auto shadow-sm">
+
+          <table class="w-full text-left border-collapse min-w-[700px]">
+
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low text-body-sm text-on-surface-variant">
+                <th class="px-gutter-lg py-3.5 font-label">Reference</th>
+                <th class="px-gutter-md py-3.5 font-label">Group</th>
+                <th class="px-gutter-md py-3.5 font-label">Method</th>
+                <th class="px-gutter-md py-3.5 font-label">Date</th>
+                <th class="px-gutter-md py-3.5 font-label">Amount</th>
+                <th class="px-gutter-md py-3.5 font-label">Status</th>
+                <th class="px-gutter-lg py-3.5 font-label text-right">Receipt</th>
+              </tr>
+            </thead>
+
+            <!-- Empty transaction list: no prototype records -->
+            <tbody id="tx-list" class="divide-y divide-outline-variant text-body-md">
+            </tbody>
+
+          </table>
+
+          <!-- Empty State -->
+          <div id="tx-empty" class="p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+
+            <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center">
+              <i data-lucide="receipt-text" class="w-8 h-8 text-primary" aria-hidden="true"></i>
+            </div>
+
+            <div class="max-w-md">
+              <h2 id="empty-title" class="font-headline text-title-lg text-on-surface">
+                No transactions yet
+              </h2>
+
+              <p id="empty-description" class="font-body text-body-md text-on-surface-variant mt-2">
+                Your payment history will appear here when you start making contributions to your groups.
+              </p>
+            </div>
+
+            <a href="../my-groups/MyGroups.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors">
+              <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+              Go to My Groups
+            </a>
+
+          </div>
+
+        </section>
+
+        <!-- Receipt Modal: ready for real transaction data -->
+        <div id="receipt-modal" class="hidden fixed inset-0 z-40 bg-on-surface/40 flex items-center justify-center p-gutter-md">
+
+          <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-lg text-on-surface">Transaction Receipt</h2>
+
+              <button type="button" onclick="closeReceipt()" aria-label="Close receipt" class="p-1.5 rounded-md hover:bg-surface-container">
+                <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm text-body-md">
+
+              <div class="flex justify-between gap-3">
+                <span class="text-on-surface-variant">Reference</span>
+                <span id="rec-ref" class="font-mono"></span>
+              </div>
+
+              <div class="flex justify-between gap-3">
+                <span class="text-on-surface-variant">Group</span>
+                <span id="rec-group" class="font-label"></span>
+              </div>
+
+              <div class="flex justify-between gap-3">
+                <span class="text-on-surface-variant">Amount</span>
+                <span id="rec-amt" class="font-headline text-primary tabular-nums"></span>
+              </div>
+
+              <div class="flex justify-between gap-3">
+                <span class="text-on-surface-variant">Status</span>
+                <span id="rec-status" class="font-label"></span>
+              </div>
+
+            </div>
+
+            <button type="button" onclick="closeReceipt()" class="w-full py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+              Done
+            </button>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-2 grid grid-cols-5 gap-1" aria-label="Mobile navigation">
+
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Home</span>
+      </a>
+
+      <a href="../my-groups/MyGroups.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Groups</span>
+      </a>
+
+      <a href="../create-group/CreateGroup.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Create</span>
+      </a>
+
+      <a href="Transactions.html" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+        <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">History</span>
+      </a>
+
+      <a href="../profile/ProfileSettings.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Profile</span>
+      </a>
+
+    </nav>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+
+    function filterTx() {
+      const search = document.getElementById('tx-search').value.trim();
+      const status = document.getElementById('tx-status').value;
+
+      const title = document.getElementById('empty-title');
+      const description = document.getElementById('empty-description');
+
+      if (search || status !== 'all') {
+        title.textContent = 'No matching transactions';
+        description.textContent = 'There are no transaction records matching your current search or status filter.';
+      } else {
+        title.textContent = 'No transactions yet';
+        description.textContent = 'Your payment history will appear here when you start making contributions to your groups.';
+      }
+    }
+
+    function openReceipt(ref, group, amount, status) {
+      document.getElementById('rec-ref').textContent = ref;
+      document.getElementById('rec-group').textContent = group;
+      document.getElementById('rec-amt').textContent = amount;
+      document.getElementById('rec-status').textContent = status;
+
+      document.getElementById('receipt-modal').classList.remove('hidden');
+    }
+
+    function closeReceipt() {
+      document.getElementById('receipt-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeReceipt();
+      }
+    });
+  </script>
+
+</body>
+</html>

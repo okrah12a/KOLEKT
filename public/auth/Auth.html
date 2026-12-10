@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolekt — Sign Up &amp; Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-indigo': '#635BDB',
+        'fresh-teal': '#16B89A',
+        'warm-amber': '#FFB547',
+        'coral-pink': '#FF718B',
+        'soft-lavender': '#F5F5FC',
+        'midnight-navy': '#24243B',
+        'muted-text': '#77778D',
+        'border-subtle': '#E7E7F0',
+        'primary': '#635BDB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#544BCB',
+        'primary-container': '#E3DFFF',
+        'on-primary-container': '#23099D',
+        'success': '#16B89A',
+        'on-success': '#002019',
+        'success-container': '#E6FAF5',
+        'on-success-container': '#005142',
+        'warning': '#FFB547',
+        'on-warning': '#291800',
+        'warning-container': '#FFF4E0',
+        'on-warning-container': '#633F00',
+        'accent': '#FF718B',
+        'on-accent': '#24243B',
+        'accent-container': '#FFE8ED',
+        'on-accent-container': '#93000A',
+        'error': '#DE3730',
+        'on-error': '#070707',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'surface': '#F5F5FC',
+        'on-surface': '#24243B',
+        'on-surface-variant': '#6B6B80',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F9F9FD',
+        'surface-container': '#EFEFF9',
+        'surface-container-high': '#E7E7F0',
+        'outline': '#77778D',
+        'outline-variant': '#E7E7F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="px-gutter-md sm:px-gutter-xl py-gutter-md flex items-center justify-between">
+      <a href="../landing/index.html" class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+          <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface">Kolekt</span>
+      </a>
+      <a href="../landing/index.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface">
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+        <span>Back to Home</span>
+      </a>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-gutter-md py-gutter-lg">
+      <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <!-- Auth Mode Switcher -->
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-md bg-surface-container">
+          <button type="button" id="tab-login" role="tab" aria-selected="true" onclick="switchAuth(&#39;login&#39;)" class="py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change">Log In</button>
+          <button type="button" id="tab-signup" role="tab" aria-selected="false" onclick="switchAuth(&#39;signup&#39;)" class="py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Sign Up</button>
+        </div>
+
+        <!-- LOGIN PANEL -->
+        <section id="panel-login" class="flex flex-col gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Welcome back</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Sign in to manage your groups and contributions.</p>
+          </div>
+
+          <form id="login-form" onsubmit="handleLogin(event)" class="flex flex-col gap-gutter-md" novalidate>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Email or phone number</span>
+              <input id="login-identifier" type="text" value="adaeze@kolekt.app" placeholder="you@example.com or +234..." class="w-full px-gutter-md py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+              <span id="login-id-err" class="hidden font-body text-body-sm text-on-accent-container">Enter your email address or phone number.</span>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Password</span>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" value="••••••••••" placeholder="Enter your password" class="w-full px-gutter-md py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+              </div>
+              <span id="login-pw-err" class="hidden font-body text-body-sm text-on-accent-container">Password must be at least 6 characters.</span>
+            </label>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm border-outline-variant text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface-variant">Remember me</span>
+              </label>
+              <button type="button" onclick="switchAuth(&#39;forgot&#39;)" class="font-label text-label-md text-primary hover:underline">Forgot password?</button>
+            </div>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Log In to Kolekt</span>
+            </button>
+          </form>
+
+          <p class="text-center font-body text-body-sm text-on-surface-variant">
+            New to Kolekt? <button type="button" onclick="switchAuth(&#39;signup&#39;)" class="font-label text-primary hover:underline">Create an account</button>
+          </p>
+        </section>
+
+        <!-- SIGN UP PANEL -->
+        <section id="panel-signup" class="hidden flex flex-col gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Create your account</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Collect together. Stay accountable.</p>
+          </div>
+
+          <form id="signup-form" onsubmit="handleSignup(event)" class="flex flex-col gap-gutter-md" novalidate>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Full name</span>
+              <input id="su-name" type="text" placeholder="Adaeze Okafor" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Email address</span>
+                <input id="su-email" type="email" placeholder="adaeze@kolekt.app" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Phone number</span>
+                <input id="su-phone" type="tel" placeholder="+234 803 123 4567" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Password</span>
+                <input id="su-pw" type="password" placeholder="Min. 8 characters" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Confirm password</span>
+                <input id="su-pw2" type="password" placeholder="Repeat password" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+              </label>
+            </div>
+
+            <label class="flex items-start gap-gutter-xs cursor-pointer">
+              <input id="su-terms" type="checkbox" class="mt-0.5 rounded-sm border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-variant">I agree to the Kolekt Terms of Service and Privacy Policy.</span>
+            </label>
+
+            <div id="signup-err" class="hidden p-3 rounded-md bg-accent-container text-on-accent-container font-body text-body-sm"></div>
+
+            <button type="submit" class="w-full py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              Create Account
+            </button>
+          </form>
+
+          <p class="text-center font-body text-body-sm text-on-surface-variant">
+            Already have an account? <button type="button" onclick="switchAuth(&#39;login&#39;)" class="font-label text-primary hover:underline">Log in</button>
+          </p>
+        </section>
+
+        <!-- FORGOT PASSWORD PANEL -->
+        <section id="panel-forgot" class="hidden flex flex-col gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Reset your password</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Enter your email address and we&#39;ll send a reset link.</p>
+          </div>
+
+          <form id="forgot-form" onsubmit="handleForgot(event)" class="flex flex-col gap-gutter-md" novalidate>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Email address</span>
+              <input id="forgot-email" type="email" placeholder="adaeze@kolekt.app" class="w-full px-gutter-md py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+            </label>
+            <div id="forgot-err" class="hidden font-body text-body-sm text-on-accent-container">Please enter a valid email address.</div>
+            <button type="submit" class="w-full py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+              Send Reset Link
+            </button>
+          </form>
+
+          <div id="forgot-success" class="hidden p-gutter-md rounded-md bg-success-container text-on-success-container flex items-start gap-gutter-sm">
+            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div>
+              <p class="font-label text-label-lg">Reset link sent</p>
+              <p class="font-body text-body-sm mt-gutter-xs">Check your inbox for instructions to reset your password (simulated MVP state).</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="switchAuth(&#39;login&#39;)" class="inline-flex items-center justify-center gap-gutter-xs font-label text-label-md text-primary hover:underline">
+            <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Back to Log In</span>
+          </button>
+        </section>
+
+        <p class="text-center font-body text-body-sm text-on-surface-variant pt-gutter-sm border-t border-outline-variant">
+          
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'signup') switchAuth('signup');
+    });
+
+    function switchAuth(mode) {
+      ['login', 'signup', 'forgot'].forEach(p => {
+        document.getElementById('panel-' + p).classList.toggle('hidden', p !== mode);
+      });
+      const loginTab = document.getElementById('tab-login');
+      const signupTab = document.getElementById('tab-signup');
+      if (mode === 'login' || mode === 'forgot') {
+        loginTab.className = 'py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change';
+        signupTab.className = 'py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+      } else {
+        signupTab.className = 'py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change';
+        loginTab.className = 'py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('login-identifier').value.trim();
+      const pw = document.getElementById('login-password').value;
+      document.getElementById('login-id-err').classList.toggle('hidden', id.length > 0);
+      document.getElementById('login-pw-err').classList.toggle('hidden', pw.length >= 6);
+      if (id && pw.length >= 6) {
+        window.location.href = '../dashboard/Dashboard.html';
+      }
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('su-name').value.trim();
+      const email = document.getElementById('su-email').value.trim();
+      const pw = document.getElementById('su-pw').value;
+      const pw2 = document.getElementById('su-pw2').value;
+      const terms = document.getElementById('su-terms').checked;
+      const err = document.getElementById('signup-err');
+      if (!name || !email.includes('@')) {
+        err.textContent = 'Please enter your full name and a valid email address.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (pw.length < 6 || pw !== pw2) {
+        err.textContent = 'Passwords must match and be at least 6 characters.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (!terms) {
+        err.textContent = 'Please accept the Terms of Service to continue.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      window.location.href = '../dashboard/Dashboard.html';
+    }
+
+    function handleForgot(e) {
+      e.preventDefault();
+      const email = document.getElementById('forgot-email').value.trim();
+      const err = document.getElementById('forgot-err');
+      if (!email.includes('@')) {
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      document.getElementById('forgot-success').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>
