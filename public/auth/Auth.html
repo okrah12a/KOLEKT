@@ -132,8 +132,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
         <!-- Auth Mode Switcher -->
         <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-md bg-surface-container">
-          <button type="button" id="tab-login" role="tab" aria-selected="true" onclick="switchAuth(&#39;login&#39;)" class="py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change">Log In</button>
-          <button type="button" id="tab-signup" role="tab" aria-selected="false" onclick="switchAuth(&#39;signup&#39;)" class="py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Sign Up</button>
+          <button type="button" id="tab-login" role="tab" aria-selected="true" onclick="switchAuth('login')" class="py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change">Log In</button>
+          <button type="button" id="tab-signup" role="tab" aria-selected="false" onclick="switchAuth('signup')" class="py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Sign Up</button>
         </div>
 
         <!-- LOGIN PANEL -->
@@ -163,7 +163,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <input type="checkbox" checked class="rounded-sm border-outline-variant text-primary focus:ring-primary">
                 <span class="font-body text-body-sm text-on-surface-variant">Remember me</span>
               </label>
-              <button type="button" onclick="switchAuth(&#39;forgot&#39;)" class="font-label text-label-md text-primary hover:underline">Forgot password?</button>
+              <button type="button" onclick="switchAuth('forgot')" class="font-label text-label-md text-primary hover:underline">Forgot password?</button>
             </div>
 
             <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
@@ -172,7 +172,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </form>
 
           <p class="text-center font-body text-body-sm text-on-surface-variant">
-            New to Kolekt? <button type="button" onclick="switchAuth(&#39;signup&#39;)" class="font-label text-primary hover:underline">Create an account</button>
+            New to Kolekt? <button type="button" onclick="switchAuth('signup')" class="font-label text-primary hover:underline">Create an account</button>
           </p>
         </section>
 
@@ -222,7 +222,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </form>
 
           <p class="text-center font-body text-body-sm text-on-surface-variant">
-            Already have an account? <button type="button" onclick="switchAuth(&#39;login&#39;)" class="font-label text-primary hover:underline">Log in</button>
+            Already have an account? <button type="button" onclick="switchAuth('login')" class="font-label text-primary hover:underline">Log in</button>
           </p>
         </section>
 
@@ -230,7 +230,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section id="panel-forgot" class="hidden flex flex-col gap-gutter-md">
           <div>
             <h1 class="font-headline text-headline-md text-on-surface">Reset your password</h1>
-            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Enter your email address and we&#39;ll send a reset link.</p>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Enter your email address and we'll send a reset link.</p>
           </div>
 
           <form id="forgot-form" onsubmit="handleForgot(event)" class="flex flex-col gap-gutter-md" novalidate>
@@ -252,7 +252,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <button type="button" onclick="switchAuth(&#39;login&#39;)" class="inline-flex items-center justify-center gap-gutter-xs font-label text-label-md text-primary hover:underline">
+          <button type="button" onclick="switchAuth('login')" class="inline-flex items-center justify-center gap-gutter-xs font-label text-label-md text-primary hover:underline">
             <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
             <span>Back to Log In</span>
           </button>
