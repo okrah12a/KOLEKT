@@ -206,15 +206,15 @@
 
           <div>
             <h1 class="font-headline text-headline-md text-on-surface">
-              Enter a unique group code
+              Enter a group code
             </h1>
 
             <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
-              Ask the group organizer for their Kolekt code to preview the group and request to join.
+              Ask the group organizer for their Kolekt code to request to join. The owner needs to approve you.
             </p>
           </div>
 
-          <form id="join-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+          <form id="join-form" class="flex flex-col sm:flex-row gap-gutter-sm" novalidate>
 
             <input
               id="join-code-input"
@@ -230,7 +230,7 @@
               type="submit"
               class="px-gutter-lg py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0 transition-colors"
             >
-              Find Group
+              Request to Join
             </button>
 
           </form>
@@ -244,10 +244,8 @@
             <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
 
             <div>
-              <p class="font-label text-label-lg">Group lookup isn't connected yet</p>
-              <p class="font-body text-body-sm mt-gutter-xs">
-                Group verification will be available once the backend is connected. Your group code has not been submitted or verified.
-              </p>
+              <p id="join-msg-title" class="font-label text-label-lg"></p>
+              <p id="join-msg-body" class="font-body text-body-sm mt-gutter-xs"></p>
             </div>
           </div>
 
@@ -263,16 +261,21 @@
             </span>
 
             <div class="max-w-md">
-              <h2 class="font-headline text-headline-sm text-on-surface">
+              <h2 id="jp-title" class="font-headline text-headline-sm text-on-surface">
                 Group details will appear here
               </h2>
 
-              <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+              <p id="jp-desc" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
                 Enter a valid group code to view its details before joining. You'll be able to review the group information before deciding to join.
               </p>
             </div>
 
-            <div class="w-full max-w-md grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm mt-gutter-sm">
+            <div id="jp-stats" class="hidden w-full max-w-md grid grid-cols-3 gap-gutter-sm mt-gutter-sm text-center">
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant"><p class="font-body text-body-sm text-on-surface-variant">Category</p><p id="jp-cat" class="font-label text-label-md"></p></div>
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant"><p class="font-body text-body-sm text-on-surface-variant">Deadline</p><p id="jp-deadline" class="font-label text-label-md"></p></div>
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant"><p class="font-body text-body-sm text-on-surface-variant">Members</p><p id="jp-members" class="font-label text-label-md"></p></div>
+            </div>
+            <div id="jp-placeholder" class="w-full max-w-md grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm mt-gutter-sm">
 
               <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-2">
                 <i data-lucide="user-round" class="w-5 h-5 text-primary" aria-hidden="true"></i>
@@ -339,26 +342,49 @@
 
   </div>
 
+  <script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-    });
-
-    document.getElementById('join-form').addEventListener('submit', function(event) {
-      event.preventDefault();
-
-      const codeInput = document.getElementById('join-code-input');
-      const message = document.getElementById('join-message');
-
-      const code = codeInput.value.trim().toUpperCase();
-
-      if (!code) {
-        codeInput.focus();
-        return;
-      }
-
-      message.classList.remove('hidden');
-      lucide.createIcons();
+    const K = window.Kolekt;
+    function say(kind, title, body) {
+      const m = document.getElementById('join-message');
+      m.className = 'p-gutter-md rounded-lg flex items-start gap-gutter-sm ' + (kind === 'ok' ? 'bg-success-container text-on-success-container' : 'bg-accent-container text-on-accent-container');
+      document.getElementById('join-msg-title').textContent = title;
+      document.getElementById('join-msg-body').textContent = body || '';
+      m.setAttribute('role', kind === 'ok' ? 'status' : 'alert');
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) lucide.createIcons();
+      await K.requireAuth();
+      document.getElementById('join-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const input = document.getElementById('join-code-input');
+        const btn = event.target.querySelector('button[type=submit]');
+        const code = input.value.trim();
+        if (!code) { input.focus(); return; }
+        K.setBusy(btn, true, 'Sending...');
+        try {
+          const d = await K.api('/groups/join', { method: 'POST', body: { code } });
+          say('ok', 'Request sent. The owner needs to approve you.', 'You will get a notification when ' + d.group.name + ' responds.');
+          document.getElementById('jp-title').textContent = d.group.name;
+          document.getElementById('jp-desc').textContent = d.group.description || 'Waiting for the owner to approve your request.';
+          document.getElementById('jp-cat').textContent = K.LABELS.category[d.group.category] || '';
+          document.getElementById('jp-deadline').textContent = K.fmtDate(d.group.deadline);
+          document.getElementById('jp-members').textContent = d.group.memberCount;
+          document.getElementById('jp-stats').classList.remove('hidden');
+          document.getElementById('jp-placeholder').classList.add('hidden');
+          input.value = '';
+        } catch (e) {
+          const msg = e.code === 'NOT_FOUND' ? 'No group found with that code. Check it and try again.'
+            : e.code === 'CONFLICT' ? (e.message || 'You are already a member or have already requested to join.')
+            : e.code === 'FORBIDDEN' ? 'The owner declined your earlier request to join this group.'
+            : e.code === 'RATE_LIMITED' ? 'Too many attempts. Please wait a moment.'
+            : (e.message || 'Could not send your request.');
+          say('err', 'Could not join', msg);
+        } finally { K.setBusy(btn, false); }
+        document.getElementById('join-message').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
     });
   </script>
 

@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Checkout — Kolekt</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'electric-indigo': '#635BDB',
+            'fresh-teal': '#16B89A',
+            'warm-amber': '#FFB547',
+            'coral-pink': '#FF718B',
+            'soft-lavender': '#F5F5FC',
+            'midnight-navy': '#24243B',
+            'muted-text': '#77778D',
+            'border-subtle': '#E7E7F0',
+            'primary': '#635BDB',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#544BCB',
+            'primary-container': '#E3DFFF',
+            'on-primary-container': '#23099D',
+            'success': '#16B89A',
+            'on-success': '#002019',
+            'success-container': '#E6FAF5',
+            'on-success-container': '#005142',
+            'warning': '#FFB547',
+            'on-warning': '#291800',
+            'warning-container': '#FFF4E0',
+            'on-warning-container': '#633F00',
+            'accent': '#FF718B',
+            'on-accent': '#24243B',
+            'accent-container': '#FFE8ED',
+            'on-accent-container': '#93000A',
+            'error': '#DE3730',
+            'on-error': '#070707',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#93000A',
+            'surface': '#F5F5FC',
+            'on-surface': '#24243B',
+            'on-surface-variant': '#6B6B80',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F9F9FD',
+            'surface-container': '#EFEFF9',
+            'surface-container-high': '#E7E7F0',
+            'outline': '#77778D',
+            'outline-variant': '#E7E7F0',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:w-[260px] lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex-col justify-between p-gutter-md">
+
+      <div class="flex flex-col gap-gutter-lg">
+
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-2 py-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">Kolekt</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="../my-groups/MyGroups.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            <span>My Groups</span>
+          </a>
+
+          <a href="../create-group/CreateGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Create Group</span>
+          </a>
+
+          <a href="../join-group/JoinGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <i data-lucide="key-round" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Join Group</span>
+          </a>
+
+          <a href="../transactions/Transactions.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Transactions</span>
+          </a>
+
+          <a href="../notifications/Notifications.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Notifications</span>
+          </a>
+
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+            <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Profile &amp; Settings</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+        <i data-lucide="log-out" class="w-5 h-5" aria-hidden="true"></i>
+        <span>Back to Home</span>
+      </a>
+
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+
+      <!-- Header -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+
+        <a href="../my-groups/MyGroups.html" class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-label text-label-md">
+          <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Back to Groups</span>
+        </a>
+
+        <span class="font-headline text-title-md text-on-surface">Contribution Checkout</span>
+
+        <div class="w-16"></div>
+
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-3xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <section id="pay-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+
+          <!-- Checkout Form -->
+          <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+
+            <div>
+              <h1 class="font-headline text-headline-sm text-on-surface">Make a Contribution</h1>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                Enter the amount you'd like to contribute and select a payment method.
+              </p>
+            </div>
+
+            <!-- Group Information -->
+            <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-md">
+
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Group</p>
+                <p id="pay-group" class="font-title text-title-md text-on-surface">Loading group...</p>
+              </div>
+
+              <div class="text-right shrink-0">
+                <p class="font-body text-body-sm text-on-surface-variant">Outstanding</p>
+                <p id="pay-owing" class="font-label text-label-lg text-on-surface tabular-nums">—</p>
+              </div>
+
+            </div>
+
+            <!-- Amount -->
+            <label class="flex flex-col gap-gutter-xs">
+
+              <span id="amount-label" class="font-label text-label-md text-on-surface">Amount to pay</span>
+
+              <input
+                id="pay-amount"
+                type="number"
+                min="1"
+                step="0.01"
+                placeholder="Enter contribution amount"
+                inputmode="decimal"
+                oninput="updateSummary()"
+                class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest font-headline text-title-lg text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+
+            </label>
+
+            <!-- Payment Methods -->
+            <div class="flex flex-col gap-gutter-xs">
+
+              <span class="font-label text-label-md text-on-surface">Payment method</span>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+
+                <label class="p-3 rounded-md border border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
+                  <input type="radio" name="method" checked value="card" class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md">Debit / Credit Card</span>
+                </label>
+
+                <label class="p-3 rounded-md border border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
+                  <input type="radio" name="method" value="bank_transfer" class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md">Bank Transfer</span>
+                </label>
+
+                <label class="p-3 rounded-md border border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
+                  <input type="radio" name="method" value="ussd" class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md">USSD Code</span>
+                </label>
+
+                <label class="p-3 rounded-md border border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
+                  <input type="radio" name="method" value="mobile_money" class="text-primary focus:ring-primary">
+                  <span class="font-label text-label-md">Mobile Money</span>
+                </label>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Payment Summary -->
+          <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+
+            <div class="flex flex-col gap-gutter-md">
+
+              <h2 class="font-title text-title-lg text-on-surface">Payment Summary</h2>
+
+              <div class="flex flex-col gap-gutter-sm text-body-md">
+
+                <div class="flex justify-between gap-3">
+                  <span class="text-on-surface-variant">Group</span>
+                  <span id="sum-group" class="font-label text-on-surface text-right">—</span>
+                </div>
+
+                <div class="flex justify-between gap-3">
+                  <span class="text-on-surface-variant">Contribution</span>
+                  <span id="sum-amount" class="font-label text-on-surface tabular-nums">—</span>
+                </div>
+
+                <div class="flex justify-between gap-3">
+                  <span class="text-on-surface-variant">Platform fee</span>
+                  <span class="font-label text-on-surface">Shown on the payment page</span>
+                </div>
+
+                <div class="pt-gutter-sm border-t border-outline-variant flex justify-between">
+                  <span class="font-title text-title-md">Total</span>
+                  <span id="sum-total" class="font-headline text-title-lg text-primary tabular-nums">—</span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+
+              <button
+                type="button"
+                id="pay-btn" onclick="startPayment()"
+                class="w-full py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg"
+              >
+                Continue to Payment
+              </button>
+
+              <p id="pay-error" role="alert" class="hidden text-center font-body text-body-sm" style="color:#93000A"></p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Payment result (after returning from Paystack) -->
+        <section id="pay-result" class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-sm" role="status">
+          <div id="res-icon" class="w-14 h-14 rounded-full flex items-center justify-center"></div>
+          <h2 id="res-title" class="font-headline text-headline-sm text-on-surface"></h2>
+          <p id="res-body" class="font-body text-body-md text-on-surface-variant max-w-md"></p>
+          <div id="res-receipt" class="hidden w-full max-w-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant text-left flex flex-col gap-gutter-xs text-body-md"></div>
+          <div class="flex flex-wrap justify-center gap-gutter-sm mt-gutter-sm">
+            <a id="res-retry" href="#" class="hidden px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Try again</a>
+            <a id="res-group" href="#" class="hidden px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Back to group</a>
+            <a href="../transactions/Transactions.html" class="px-gutter-lg py-2.5 rounded-md border border-outline-variant font-label text-label-lg">View transactions</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-2 grid grid-cols-5 gap-1" aria-label="Mobile navigation">
+
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Home</span>
+      </a>
+
+      <a href="../my-groups/MyGroups.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Groups</span>
+      </a>
+
+      <a href="../create-group/CreateGroup.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Create</span>
+      </a>
+
+      <a href="../transactions/Transactions.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">History</span>
+      </a>
+
+      <a href="../profile/ProfileSettings.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Profile</span>
+      </a>
+
+    </nav>
+
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
+  <script>
+    const K = window.Kolekt;
+    const params = new URLSearchParams(location.search);
+    let GROUP = null, OWING = 0;
+    function showErr(msg) { const e = document.getElementById('pay-error'); e.textContent = msg || ''; e.classList.toggle('hidden', !msg); }
+    function updateSummary() {
+      const v = Number(document.getElementById('pay-amount').value);
+      const t = v > 0 && GROUP ? K.formatMoney(K.toMinor(v), GROUP.currency) : '—';
+      document.getElementById('sum-amount').textContent = t;
+      document.getElementById('sum-total').textContent = t;
+    }
+    async function loadGroup(id) {
+      const [g, m] = await Promise.all([K.api('/groups/' + encodeURIComponent(id)), K.api('/groups/' + encodeURIComponent(id) + '/members')]);
+      GROUP = g.group;
+      const mine = m.members.find(x => x.user.id === K.user().id);
+      OWING = mine ? Math.max(0, mine.amountDue - mine.amountPaid) : 0;
+      document.getElementById('pay-group').textContent = GROUP.name;
+      document.getElementById('sum-group').textContent = GROUP.name;
+      document.getElementById('pay-owing').textContent = K.formatMoney(OWING, GROUP.currency);
+      document.getElementById('amount-label').textContent = 'Amount to pay (' + GROUP.currency + ')';
+      const inp = document.getElementById('pay-amount');
+      inp.max = OWING / 100;
+      if (OWING > 0) inp.value = OWING / 100;
+      else if (GROUP.splitMode === 'custom') showErr('The group owner has not set your amount yet. You can pay once the split is set.');
+      else showErr('You have nothing outstanding in this group.');
+      document.getElementById('res-group').href = '../group-details/GroupDetails.html?id=' + encodeURIComponent(id);
+      updateSummary();
+    }
+    async function startPayment() {
+      showErr('');
+      if (!GROUP) return;
+      const inp = document.getElementById('pay-amount');
+      const v = Number(inp.value);
+      if (!(v > 0)) { showErr('Enter an amount to pay.'); inp.focus(); return; }
+      const minor = K.toMinor(v);
+      if (minor > OWING) { showErr('The most you can pay right now is ' + K.formatMoney(OWING, GROUP.currency) + '.'); return; }
+      const method = document.querySelector('input[name=method]:checked').value;
+      const btn = document.getElementById('pay-btn');
+      K.setBusy(btn, true, 'Starting payment...');
+      try {
+        const d = await K.api('/groups/' + encodeURIComponent(GROUP.id) + '/payments', { method: 'POST', body: { amount: minor, method } });
+        sessionStorage.setItem('kolekt_pay_group', GROUP.id);
+        location.href = d.checkoutUrl;
+      } catch (e) {
+        K.setBusy(btn, false);
+        showErr((e.fields && e.fields.amount) || (e.fields && e.fields.method) || e.message || 'Could not start the payment.');
+      }
+    }
+    function result(kind, title, body, tx) {
+      document.getElementById('pay-form').classList.add('hidden');
+      const box = document.getElementById('pay-result'); box.classList.remove('hidden');
+      const cls = { success: 'bg-success-container text-on-success-container', failed: 'bg-accent-container text-on-accent-container', pending: 'bg-warning-container text-on-warning-container' }[kind];
+      const ic = { success: 'check-circle-2', failed: 'x-circle', pending: 'loader' }[kind];
+      const icon = document.getElementById('res-icon'); icon.className = 'w-14 h-14 rounded-full flex items-center justify-center ' + cls;
+      icon.innerHTML = '<i data-lucide="' + ic + '" class="w-7 h-7"></i>';
+      document.getElementById('res-title').textContent = title;
+      document.getElementById('res-body').textContent = body || '';
+      const rc = document.getElementById('res-receipt');
+      if (tx && kind === 'success') {
+        rc.classList.remove('hidden');
+        rc.innerHTML = [['Reference', tx.reference], ['Group', tx.groupName], ['Method', K.LABELS.method[tx.method] || tx.method], ['Amount', K.formatMoney(tx.amount, tx.currency)], ['Paid', K.fmtDate(tx.paidAt)]]
+          .map(r => '<div class="flex justify-between gap-3"><span class="text-on-surface-variant">' + r[0] + '</span><span class="font-label">' + K.esc(r[1]) + '</span></div>').join('');
+      } else rc.classList.add('hidden');
+      const gid = (tx && tx.groupId) || sessionStorage.getItem('kolekt_pay_group');
+      const retry = document.getElementById('res-retry'), back = document.getElementById('res-group');
+      if (gid) { retry.href = 'PaymentCheckout.html?groupId=' + encodeURIComponent(gid); back.href = '../group-details/GroupDetails.html?id=' + encodeURIComponent(gid); back.classList.toggle('hidden', false); }
+      retry.classList.toggle('hidden', !(kind === 'failed' && gid));
+      if (window.lucide) lucide.createIcons();
+    }
+    async function confirmPayment(ref) {
+      result('pending', 'Confirming your payment...', 'Please wait while we confirm with the payment provider.');
+      for (let i = 0; i < 20; i++) {
+        try {
+          const { transaction: tx } = await K.api('/payments/' + encodeURIComponent(ref));
+          if (tx.status === 'success') return result('success', 'Payment successful', 'Thank you. Your contribution has been recorded.', tx);
+          if (tx.status === 'failed') return result('failed', 'Payment failed', 'Your payment was not completed. No money was taken. You can try again.', tx);
+        } catch (e) {
+          if (e.code === 'NOT_FOUND') return result('failed', 'Payment not found', 'We could not find that payment.');
+        }
+        await new Promise(r => setTimeout(r, 3000));
+      }
+      result('pending', 'Still confirming', 'We are still confirming your payment. Check Transactions in a moment.');
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) lucide.createIcons();
+      await K.requireAuth();
+      const ref = params.get('reference') || params.get('trxref');
+      if (ref) return confirmPayment(ref);
+      const gid = params.get('groupId');
+      if (!gid) { document.getElementById('pay-group').textContent = 'No group selected'; showErr('Open this page from a group (Pay Contribution) to make a payment.'); return; }
+      try { await loadGroup(gid); } catch (e) { document.getElementById('pay-group').textContent = 'Group unavailable'; showErr(e.message || 'Could not load the group.'); }
+    });
+  </script>
+
+</body>
+</html>

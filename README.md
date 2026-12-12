@@ -1,75 +1,33 @@
-# React + TypeScript + Vite
+# Kolekt (frontend, wired to the Kolekt API)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Group money collection: create a group, invite by code, approve members, pay contributions through Paystack, chat in real time.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Run it
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+npm install
+npm run dev        # opens http://localhost:5173  (redirects to the landing page)
 ```
+Or serve the `public/` folder with any static host (Netlify, Vercel). Pages are plain HTML.
+
+## Point it at the backend (one place)
+Edit `public/shared/config.js`:
+- `apiBase`: deployed API URL ending in `/api/v1`
+- `socketUrl`: leave empty unless the Socket.IO server is on a different origin than the API
+- `demo`: `'auto'` (default), `'on'`, or `'off'`
+
+Quick override without editing: open any page with `?api=https://your-api/api/v1`.
+
+**Backend must allow this site:** set the backend `CLIENT_ORIGIN` to the exact deployed frontend origin (https, no trailing slash). Login uses an httpOnly cookie, so the API needs HTTPS and `SameSite=None; Secure` cookies when frontend and API are on different domains.
+
+## Demo mode (stage safety net)
+If the API cannot be reached, the app switches itself to a built-in demo backend (same endpoints and response shapes; data is kept in the browser). A dark banner shows at the top with:
+- Load sample data: fills in groups, members, a join request, a payment and chat
+- Reset demo
+- Use live API
+
+Force it with `?demo=1`, turn it off with `?demo=0`. The simulated Paystack page lives at `public/shared/mock-paystack.html`.
+
+## Structure
+- `public/shared/kolekt.js`: API helper (cookies, errors, money in minor units), session guard, demo backend
+- `public/<page>/*.html`: Auth, Dashboard, My Groups, Create Group, Join Group, Group Details (members, approvals, custom split, chat), Payment Checkout, Transactions, Notifications, Profile
+- Pages load Tailwind, Lucide and Google Fonts from CDNs, so the presenting machine needs internet.

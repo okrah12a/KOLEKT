@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — Kolekt</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'electric-indigo': '#635BDB',
+            'fresh-teal': '#16B89A',
+            'warm-amber': '#FFB547',
+            'coral-pink': '#FF718B',
+            'soft-lavender': '#F5F5FC',
+            'midnight-navy': '#24243B',
+            'muted-text': '#77778D',
+            'border-subtle': '#E7E7F0',
+            'primary': '#635BDB',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#544BCB',
+            'primary-container': '#E3DFFF',
+            'on-primary-container': '#23099D',
+            'success': '#16B89A',
+            'on-success': '#002019',
+            'success-container': '#E6FAF5',
+            'on-success-container': '#005142',
+            'warning': '#FFB547',
+            'on-warning': '#291800',
+            'warning-container': '#FFF4E0',
+            'on-warning-container': '#633F00',
+            'accent': '#FF718B',
+            'on-accent': '#24243B',
+            'accent-container': '#FFE8ED',
+            'on-accent-container': '#93000A',
+            'error': '#DE3730',
+            'on-error': '#070707',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#93000A',
+            'surface': '#F5F5FC',
+            'on-surface': '#24243B',
+            'on-surface-variant': '#6B6B80',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F9F9FD',
+            'surface-container': '#EFEFF9',
+            'surface-container-high': '#E7E7F0',
+            'outline': '#77778D',
+            'outline-variant': '#E7E7F0',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' },
+            ],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+<script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:w-[260px] lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex-col p-gutter-md">
+
+      <div class="flex flex-col gap-gutter-lg">
+
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-2 py-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">Kolekt</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="../my-groups/MyGroups.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            <span>My Groups</span>
+          </a>
+
+          <a href="../create-group/CreateGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Create Group</span>
+          </a>
+
+          <a href="../join-group/JoinGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="key-round" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Join Group</span>
+          </a>
+
+          <a href="../transactions/Transactions.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Transactions</span>
+          </a>
+
+          <a href="Notifications.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Notifications</span>
+          </a>
+
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+            <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Profile &amp; Settings</span>
+          </a>
+
+        </nav>
+      </div>
+
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+
+      <!-- Header -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../landing/index.html" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+
+          <span class="font-headline text-title-lg text-on-surface">Notifications</span>
+        </div>
+
+        <button
+          id="mark-all-button"
+          type="button"
+          onclick="markAllRead()"
+          disabled
+          class="px-3 py-1.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-label-md opacity-50 cursor-not-allowed"
+        >
+          Mark all as read
+        </button>
+
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-md">
+
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-md text-on-surface">
+            Notifications Centre
+          </h1>
+        </div>
+
+        <!-- Notification List -->
+        <section
+          id="notif-list"
+          class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant shadow-sm overflow-hidden"
+        >
+        </section>
+
+        <!-- Empty State -->
+        <section
+          id="notif-empty"
+          class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-sm"
+        >
+
+          <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center">
+            <i data-lucide="bell-off" class="w-8 h-8 text-primary" aria-hidden="true"></i>
+          </div>
+
+          <h2 class="font-headline text-headline-sm text-on-surface">
+            You're all caught up
+          </h2>
+
+          <p class="font-body text-body-md text-on-surface-variant max-w-md">
+            You don't have any notifications yet. Payment updates, contribution reminders, group invitations, and other important updates will appear here.
+          </p>
+
+          <a
+            href="../my-groups/MyGroups.html"
+            class="mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors"
+          >
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            Go to My Groups
+          </a>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-2 grid grid-cols-5 gap-1" aria-label="Mobile navigation">
+
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Home</span>
+      </a>
+
+      <a href="../my-groups/MyGroups.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Groups</span>
+      </a>
+
+      <a href="../create-group/CreateGroup.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Create</span>
+      </a>
+
+      <a href="../transactions/Transactions.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">History</span>
+      </a>
+
+      <a href="../profile/ProfileSettings.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Profile</span>
+      </a>
+
+    </nav>
+
+  </div>
+
+  <script>
+
+    function addBellBadges() {
+      document.querySelectorAll('a[href$="notifications/Notifications.html"], a[href="Notifications.html"]').forEach(a => {
+        if (a.querySelector('[data-unread-badge]')) return;
+        a.classList.add('relative');
+        const b = document.createElement('span');
+        b.setAttribute('data-unread-badge', '');
+        b.className = 'hidden ml-auto min-w-[20px] px-1.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm text-center';
+        if (a.closest('header')) b.className = 'hidden absolute -top-1 -right-1 min-w-[18px] px-1 rounded-full bg-accent text-on-accent font-label text-label-sm text-center';
+        a.appendChild(b);
+      });
+    }
+
+    const K = Kolekt;
+    const ICONS = { join_request: 'user-plus', join_approved: 'user-check', join_rejected: 'user-x', payment_success: 'check-circle-2', payment_failed: 'alert-circle' };
+    let notifications = [];
+    function setMarkAll(enabled) {
+      const b = document.getElementById('mark-all-button');
+      b.disabled = !enabled;
+      b.classList.toggle('opacity-50', !enabled);
+      b.classList.toggle('cursor-not-allowed', !enabled);
+    }
+    function render() {
+      const list = document.getElementById('notif-list'), empty = document.getElementById('notif-empty');
+      if (!notifications.length) { list.classList.add('hidden'); empty.classList.remove('hidden'); setMarkAll(false); return; }
+      empty.classList.add('hidden'); list.classList.remove('hidden');
+      list.innerHTML = notifications.map(n => {
+        const link = n.groupId ? `../group-details/GroupDetails.html?id=${encodeURIComponent(n.groupId)}` : null;
+        const body = `<div class="flex items-start gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface-variant shrink-0"><i data-lucide="${ICONS[n.type] || 'bell'}" class="w-5 h-5"></i></span>
+          <div><p class="font-label text-label-lg text-on-surface">${K.esc(n.title)}</p>
+            <p class="font-body text-body-md text-on-surface-variant">${K.esc(n.body)}</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">${K.timeAgo(n.createdAt)}${link ? ' · <a class="text-primary hover:underline" href="' + link + '">View group</a>' : ''}</p></div></div>`;
+        const tail = n.read ? '<span class="font-body text-body-sm text-on-surface-variant shrink-0">Read</span>'
+          : `<button type="button" data-id="${K.esc(n.id)}" class="unread-dot px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">Unread</button>`;
+        return `<div class="notif-item p-gutter-md sm:p-gutter-lg flex items-start justify-between gap-gutter-md ${n.read ? '' : 'bg-primary-container/20'}">${body}${tail}</div>`;
+      }).join('');
+      list.querySelectorAll('.unread-dot').forEach(btn => btn.addEventListener('click', () => markRead(btn.dataset.id)));
+      setMarkAll(notifications.some(n => !n.read));
+      lucide.createIcons();
+    }
+    async function load() {
+      const d = await K.api('/notifications?limit=50');
+      notifications = d.notifications; render();
+      K.refreshBadge();
+    }
+    async function markRead(id) {
+      try { await K.api('/notifications/' + encodeURIComponent(id) + '/read', { method: 'PATCH' }); const n = notifications.find(x => x.id === id); if (n) n.read = true; render(); K.refreshBadge(); }
+      catch (e) { K.toast(e.message || 'Could not mark as read', 'error'); }
+    }
+    async function markAllRead() {
+      try { await K.api('/notifications/read-all', { method: 'POST' }); notifications.forEach(n => n.read = true); render(); K.refreshBadge(); }
+      catch (e) { K.toast(e.message || 'Could not mark all as read', 'error'); }
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      addBellBadges();
+      await K.requireAuth();
+      try { await load(); } catch (e) { K.toast(e.message || 'Could not load notifications', 'error'); }
+    });
+  </script>
+
+</body>
+</html>

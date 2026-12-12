@@ -260,8 +260,10 @@
 
           </table>
 
+          <div id="tx-error" role="alert" class="hidden m-gutter-md p-3 rounded-md bg-accent-container text-on-accent-container font-body text-body-sm"></div>
+          <div id="tx-more" class="hidden text-center py-gutter-md"><button type="button" class="px-gutter-lg py-2.5 rounded-md border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">Load more</button></div>
           <!-- Empty State -->
-          <div id="tx-empty" class="p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <div id="tx-empty" class="hidden p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
 
             <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center">
               <i data-lucide="receipt-text" class="w-8 h-8 text-primary" aria-hidden="true"></i>
@@ -365,46 +367,60 @@
 
   </div>
 
+  <script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) {
-        lucide.createIcons();
-      }
-    });
-
-    function filterTx() {
-      const search = document.getElementById('tx-search').value.trim();
-      const status = document.getElementById('tx-status').value;
-
-      const title = document.getElementById('empty-title');
-      const description = document.getElementById('empty-description');
-
-      if (search || status !== 'all') {
-        title.textContent = 'No matching transactions';
-        description.textContent = 'There are no transaction records matching your current search or status filter.';
-      } else {
-        title.textContent = 'No transactions yet';
-        description.textContent = 'Your payment history will appear here when you start making contributions to your groups.';
-      }
+    const K = window.Kolekt;
+    let pageNo = 1, rows = [], timer = null;
+    const STATUS_CLS = { success: 'bg-success-container text-on-success-container', pending: 'bg-warning-container text-on-warning-container', failed: 'bg-accent-container text-on-accent-container' };
+    function rowHtml(t, i) {
+      return '<tr>' +
+        '<td class="px-gutter-lg py-3.5 font-mono text-body-sm">' + K.esc(t.reference) + '</td>' +
+        '<td class="px-gutter-md py-3.5">' + K.esc(t.groupName) + '</td>' +
+        '<td class="px-gutter-md py-3.5">' + K.esc(K.LABELS.method[t.method] || t.method) + '</td>' +
+        '<td class="px-gutter-md py-3.5">' + K.fmtDate(t.paidAt || t.createdAt) + '</td>' +
+        '<td class="px-gutter-md py-3.5 tabular-nums font-label">' + K.formatMoney(t.amount, t.currency) + '</td>' +
+        '<td class="px-gutter-md py-3.5"><span class="px-2 py-0.5 rounded-full font-label text-label-sm ' + (STATUS_CLS[t.status] || '') + '">' + K.esc(K.LABELS.status[t.status] || t.status) + '</span></td>' +
+        '<td class="px-gutter-lg py-3.5 text-right"><button type="button" data-i="' + i + '" class="rec-btn text-primary font-label text-label-md hover:underline">View</button></td></tr>';
     }
-
+    async function load(reset) {
+      if (reset) { pageNo = 1; rows = []; }
+      const q = new URLSearchParams({ page: pageNo, limit: 20 });
+      const s = document.getElementById('tx-search').value.trim(), st = document.getElementById('tx-status').value;
+      if (s) q.set('q', s); if (st !== 'all') q.set('status', st);
+      const err = document.getElementById('tx-error'); err.classList.add('hidden');
+      try {
+        const d = await K.api('/transactions?' + q);
+        rows = rows.concat(d.transactions);
+        document.getElementById('tx-list').innerHTML = rows.map(rowHtml).join('');
+        document.getElementById('tx-empty').classList.toggle('hidden', rows.length > 0);
+        document.getElementById('tx-more').classList.toggle('hidden', rows.length >= d.pagination.total);
+        const filtered = s || st !== 'all';
+        document.getElementById('empty-title').textContent = filtered ? 'No matching transactions' : 'No transactions yet';
+        document.getElementById('empty-description').textContent = filtered ? 'There are no transaction records matching your current search or status filter.' : 'Your payment history will appear here when you start making contributions to your groups.';
+        if (window.lucide) lucide.createIcons();
+      } catch (e) { err.textContent = e.message || 'Could not load transactions.'; err.classList.remove('hidden'); }
+    }
+    function filterTx() { clearTimeout(timer); timer = setTimeout(() => load(true), 250); }
     function openReceipt(ref, group, amount, status) {
       document.getElementById('rec-ref').textContent = ref;
       document.getElementById('rec-group').textContent = group;
       document.getElementById('rec-amt').textContent = amount;
       document.getElementById('rec-status').textContent = status;
-
       document.getElementById('receipt-modal').classList.remove('hidden');
     }
-
-    function closeReceipt() {
-      document.getElementById('receipt-modal').classList.add('hidden');
-    }
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeReceipt();
-      }
+    function closeReceipt() { document.getElementById('receipt-modal').classList.add('hidden'); }
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeReceipt(); });
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) lucide.createIcons();
+      await K.requireAuth();
+      document.getElementById('tx-list').addEventListener('click', (e) => {
+        const b = e.target.closest('.rec-btn'); if (!b) return;
+        const t = rows[+b.dataset.i];
+        openReceipt(t.reference, t.groupName, K.formatMoney(t.amount, t.currency), K.LABELS.status[t.status] || t.status);
+      });
+      document.querySelector('#tx-more button').addEventListener('click', () => { pageNo++; load(false); });
+      load(true);
     });
   </script>
 

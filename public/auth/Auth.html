@@ -112,6 +112,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -132,8 +134,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
         <!-- Auth Mode Switcher -->
         <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-md bg-surface-container">
-          <button type="button" id="tab-login" role="tab" aria-selected="true" onclick="switchAuth('login')" class="py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change">Log In</button>
-          <button type="button" id="tab-signup" role="tab" aria-selected="false" onclick="switchAuth('signup')" class="py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Sign Up</button>
+          <button type="button" id="tab-login" role="tab" aria-selected="true" onclick="switchAuth(&#39;login&#39;)" class="py-2 rounded-DEFAULT bg-surface-container-lowest text-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change">Log In</button>
+          <button type="button" id="tab-signup" role="tab" aria-selected="false" onclick="switchAuth(&#39;signup&#39;)" class="py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Sign Up</button>
         </div>
 
         <!-- LOGIN PANEL -->
@@ -146,24 +148,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <form id="login-form" onsubmit="handleLogin(event)" class="flex flex-col gap-gutter-md" novalidate>
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md text-on-surface">Email or phone number</span>
-              <input id="login-identifier" type="text" value="adaeze@kolekt.app" placeholder="you@example.com or +234..." class="w-full px-gutter-md py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+              <input id="login-identifier" name="identifier" type="text" placeholder="you@example.com or +234..." class="w-full px-gutter-md py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
               <span id="login-id-err" class="hidden font-body text-body-sm text-on-accent-container">Enter your email address or phone number.</span>
             </label>
 
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md text-on-surface">Password</span>
               <div class="relative flex items-center">
-                <input id="login-password" type="password" value="••••••••••" placeholder="Enter your password" class="w-full px-gutter-md py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+                <input id="login-password" name="password" type="password" placeholder="Enter your password" class="w-full px-gutter-md py-3 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
               </div>
-              <span id="login-pw-err" class="hidden font-body text-body-sm text-on-accent-container">Password must be at least 6 characters.</span>
+              <span id="login-pw-err" class="hidden font-body text-body-sm text-on-accent-container">Enter your password.</span>
             </label>
+
+            <div id="login-err" class="hidden p-3 rounded-md bg-accent-container text-on-accent-container font-body text-body-sm" role="alert"></div>
 
             <div class="flex items-center justify-between gap-gutter-sm">
               <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
                 <input type="checkbox" checked class="rounded-sm border-outline-variant text-primary focus:ring-primary">
                 <span class="font-body text-body-sm text-on-surface-variant">Remember me</span>
               </label>
-              <button type="button" onclick="switchAuth('forgot')" class="font-label text-label-md text-primary hover:underline">Forgot password?</button>
+              <button type="button" onclick="switchAuth(&#39;forgot&#39;)" class="font-label text-label-md text-primary hover:underline">Forgot password?</button>
             </div>
 
             <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
@@ -172,7 +176,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </form>
 
           <p class="text-center font-body text-body-sm text-on-surface-variant">
-            New to Kolekt? <button type="button" onclick="switchAuth('signup')" class="font-label text-primary hover:underline">Create an account</button>
+            New to Kolekt? <button type="button" onclick="switchAuth(&#39;signup&#39;)" class="font-label text-primary hover:underline">Create an account</button>
           </p>
         </section>
 
@@ -186,31 +190,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <form id="signup-form" onsubmit="handleSignup(event)" class="flex flex-col gap-gutter-md" novalidate>
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md text-on-surface">Full name</span>
-              <input id="su-name" type="text" placeholder="Adaeze Okafor" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+              <input id="su-name" name="name" type="text" placeholder="Adaeze Okafor" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
             </label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Email address</span>
-                <input id="su-email" type="email" placeholder="adaeze@kolekt.app" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+                <input id="su-email" name="email" type="email" placeholder="adaeze@kolekt.app" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
               </label>
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Phone number</span>
-                <input id="su-phone" type="tel" placeholder="+234 803 123 4567" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+                <input id="su-phone" name="phone" type="tel" placeholder="+2348031234567" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
               </label>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Password</span>
-                <input id="su-pw" type="password" placeholder="Min. 8 characters" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+                <input id="su-pw" name="password" type="password" placeholder="Min. 8 characters" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
               </label>
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Confirm password</span>
-                <input id="su-pw2" type="password" placeholder="Repeat password" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
+                <input id="su-pw2" name="confirmPassword" type="password" placeholder="Repeat password" class="w-full px-gutter-md py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none text-body-md">
               </label>
             </div>
 
             <label class="flex items-start gap-gutter-xs cursor-pointer">
-              <input id="su-terms" type="checkbox" class="mt-0.5 rounded-sm border-outline-variant text-primary focus:ring-primary">
+              <input id="su-terms" name="acceptedTerms" type="checkbox" class="mt-0.5 rounded-sm border-outline-variant text-primary focus:ring-primary">
               <span class="font-body text-body-sm text-on-surface-variant">I agree to the Kolekt Terms of Service and Privacy Policy.</span>
             </label>
 
@@ -222,7 +226,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </form>
 
           <p class="text-center font-body text-body-sm text-on-surface-variant">
-            Already have an account? <button type="button" onclick="switchAuth('login')" class="font-label text-primary hover:underline">Log in</button>
+            Already have an account? <button type="button" onclick="switchAuth(&#39;login&#39;)" class="font-label text-primary hover:underline">Log in</button>
           </p>
         </section>
 
@@ -230,7 +234,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section id="panel-forgot" class="hidden flex flex-col gap-gutter-md">
           <div>
             <h1 class="font-headline text-headline-md text-on-surface">Reset your password</h1>
-            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Enter your email address and we'll send a reset link.</p>
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Password reset by email is coming soon.</p>
           </div>
 
           <form id="forgot-form" onsubmit="handleForgot(event)" class="flex flex-col gap-gutter-md" novalidate>
@@ -247,12 +251,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="forgot-success" class="hidden p-gutter-md rounded-md bg-success-container text-on-success-container flex items-start gap-gutter-sm">
             <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
             <div>
-              <p class="font-label text-label-lg">Reset link sent</p>
-              <p class="font-body text-body-sm mt-gutter-xs">Check your inbox for instructions to reset your password (simulated MVP state).</p>
+              <p class="font-label text-label-lg">Coming soon</p>
+              <p class="font-body text-body-sm mt-gutter-xs">Password reset is coming soon. For now, please contact support if you are locked out.</p>
             </div>
           </div>
 
-          <button type="button" onclick="switchAuth('login')" class="inline-flex items-center justify-center gap-gutter-xs font-label text-label-md text-primary hover:underline">
+          <button type="button" onclick="switchAuth(&#39;login&#39;)" class="inline-flex items-center justify-center gap-gutter-xs font-label text-label-md text-primary hover:underline">
             <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
             <span>Back to Log In</span>
           </button>
@@ -266,10 +270,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
       const params = new URLSearchParams(window.location.search);
       if (params.get('mode') === 'signup') switchAuth('signup');
+      // already logged in? skip straight to the dashboard
+      try { await Kolekt.api('/auth/me'); window.location.href = '../dashboard/Dashboard.html'; } catch (e) { /* not logged in */ }
     });
 
     function switchAuth(mode) {
@@ -287,53 +293,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
+      const form = e.target;
+      Kolekt.clearFieldErrors(form);
       const id = document.getElementById('login-identifier').value.trim();
       const pw = document.getElementById('login-password').value;
+      const box = document.getElementById('login-err');
+      box.classList.add('hidden');
       document.getElementById('login-id-err').classList.toggle('hidden', id.length > 0);
-      document.getElementById('login-pw-err').classList.toggle('hidden', pw.length >= 6);
-      if (id && pw.length >= 6) {
+      document.getElementById('login-pw-err').classList.toggle('hidden', pw.length > 0);
+      if (!id || !pw) return;
+      const btn = form.querySelector('button[type="submit"]');
+      Kolekt.setBusy(btn, true, 'Logging in…');
+      try {
+        await Kolekt.api('/auth/login', { method: 'POST', body: { identifier: id, password: pw } });
         window.location.href = '../dashboard/Dashboard.html';
+      } catch (err) {
+        box.textContent = err.code === 'INVALID_CREDENTIALS' ? 'Incorrect email, phone or password.'
+          : err.code === 'RATE_LIMITED' ? 'Too many attempts. Please wait a few minutes and try again.'
+          : (err.message || 'Could not log in. Please try again.');
+        box.classList.remove('hidden');
+        Kolekt.setBusy(btn, false);
       }
     }
 
-    function handleSignup(e) {
+    async function handleSignup(e) {
       e.preventDefault();
+      const form = e.target;
+      Kolekt.clearFieldErrors(form);
       const name = document.getElementById('su-name').value.trim();
       const email = document.getElementById('su-email').value.trim();
+      const phone = Kolekt.normalizePhone(document.getElementById('su-phone').value);
       const pw = document.getElementById('su-pw').value;
       const pw2 = document.getElementById('su-pw2').value;
       const terms = document.getElementById('su-terms').checked;
       const err = document.getElementById('signup-err');
-      if (!name || !email.includes('@')) {
-        err.textContent = 'Please enter your full name and a valid email address.';
-        err.classList.remove('hidden');
-        return;
-      }
-      if (pw.length < 6 || pw !== pw2) {
-        err.textContent = 'Passwords must match and be at least 6 characters.';
-        err.classList.remove('hidden');
-        return;
-      }
-      if (!terms) {
-        err.textContent = 'Please accept the Terms of Service to continue.';
-        err.classList.remove('hidden');
-        return;
-      }
       err.classList.add('hidden');
-      window.location.href = '../dashboard/Dashboard.html';
+      const fields = {};
+      if (name.length < 2) fields.name = 'Enter your full name.';
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fields.email = 'Enter a valid email address.';
+      if (!Kolekt.isValidPhone(phone)) fields.phone = 'Use international format, like +2348031234567.';
+      if (pw.length < 8) fields.password = 'Password must be at least 8 characters.';
+      else if (pw !== pw2) fields.confirmPassword = 'Passwords do not match.';
+      if (!terms) fields.acceptedTerms = 'Please accept the Terms of Service to continue.';
+      if (Object.keys(fields).length) { Kolekt.showFieldErrors(form, fields); return; }
+      const btn = form.querySelector('button[type="submit"]');
+      Kolekt.setBusy(btn, true, 'Creating account…');
+      try {
+        await Kolekt.api('/auth/signup', { method: 'POST', body: { name, email, phone, password: pw, confirmPassword: pw2, acceptedTerms: true } });
+        window.location.href = '../dashboard/Dashboard.html';
+      } catch (ex) {
+        if (ex.fields) Kolekt.showFieldErrors(form, ex.fields);
+        else { err.textContent = ex.message || 'Could not create your account.'; err.classList.remove('hidden'); }
+        Kolekt.setBusy(btn, false);
+      }
     }
 
     function handleForgot(e) {
       e.preventDefault();
-      const email = document.getElementById('forgot-email').value.trim();
-      const err = document.getElementById('forgot-err');
-      if (!email.includes('@')) {
-        err.classList.remove('hidden');
-        return;
-      }
-      err.classList.add('hidden');
+      document.getElementById('forgot-err').classList.add('hidden');
       document.getElementById('forgot-success').classList.remove('hidden');
     }
   </script>

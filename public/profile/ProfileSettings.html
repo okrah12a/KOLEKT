@@ -122,6 +122,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script src="https://unpkg.com/lucide@latest"></script>
+<script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
 </head>
 
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -187,9 +189,9 @@
       <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
         <span class="font-headline text-title-lg text-on-surface">Profile &amp; Settings</span>
 
-        <a href="../auth/Auth.html" class="px-3 py-1.5 rounded-md bg-accent-container text-on-accent-container font-label text-label-md">
+        <button type="button" onclick="Kolekt.logout()" class="px-3 py-1.5 rounded-md bg-accent-container text-on-accent-container font-label text-label-md">
           Log out
-        </a>
+        </button>
       </header>
 
       <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
@@ -204,21 +206,21 @@
             </div>
 
             <div>
-              <h1 class="font-headline text-headline-sm text-on-surface">Your Profile</h1>
+              <h1 class="font-headline text-headline-sm text-on-surface" data-user-name>Your Profile</h1>
               <p class="font-body text-body-md text-on-surface-variant">
-                Add your details to personalise your Kolekt account.
+                Update your details and preferences.
               </p>
             </div>
 
           </div>
 
-          <form onsubmit="saveProfile(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <form id="profile-form" onsubmit="saveProfile(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
 
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md text-on-surface">Full name</span>
               <input
                 type="text"
-                name="fullName"
+                name="name"
                 autocomplete="name"
                 placeholder="Enter your full name"
                 class="px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface"
@@ -242,7 +244,7 @@
                 type="tel"
                 name="phone"
                 autocomplete="tel"
-                placeholder="Enter your phone number"
+                placeholder="+2348031234567"
                 class="px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface"
               >
             </label>
@@ -250,13 +252,13 @@
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md text-on-surface">Preferred currency</span>
               <select
-                name="currency"
+                name="preferredCurrency"
                 class="px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface"
               >
                 <option value="NGN" selected>Nigerian Naira (₦)</option>
                 <option value="USD">US Dollar ($)</option>
-                <option value="GBP">British Pound (£)</option>
-                <option value="EUR">Euro (€)</option>
+                <option value="GHS">Ghanaian Cedi (₵)</option>
+                <option value="KES">Kenyan Shilling (KSh)</option>
               </select>
             </label>
 
@@ -277,76 +279,32 @@
 
         </section>
 
-        <!-- Notification Preferences -->
+        <!-- Password -->
         <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-
-          <h2 class="font-title text-title-lg text-on-surface">Notification Preferences</h2>
-
-          <p class="font-body text-body-sm text-on-surface-variant">
-            Choose which updates you would like to receive.
-          </p>
-
-          <label class="flex items-center justify-between p-3 rounded-md bg-surface-container-low cursor-pointer gap-gutter-md">
-
-            <span class="font-body text-body-md text-on-surface">
-              Payment &amp; deadline reminders
-            </span>
-
-            <input
-              type="checkbox"
-              name="paymentReminders"
-              class="w-5 h-5 rounded text-primary focus:ring-primary"
-            >
-
-          </label>
-
-          <label class="flex items-center justify-between p-3 rounded-md bg-surface-container-low cursor-pointer gap-gutter-md">
-
-            <span class="font-body text-body-md text-on-surface">
-              Group chat messages
-            </span>
-
-            <input
-              type="checkbox"
-              name="chatNotifications"
-              class="w-5 h-5 rounded text-primary focus:ring-primary"
-            >
-
-          </label>
-
-        </section>
-
-        <!-- Password & Session -->
-        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
-
           <div>
-            <h2 class="font-title text-title-lg text-on-surface">Password &amp; Session</h2>
-
-            <p class="font-body text-body-sm text-on-surface-variant">
-              Update your password or sign out of Kolekt.
-            </p>
+            <h2 class="font-title text-title-lg text-on-surface">Change Password</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Use at least 8 characters.</p>
           </div>
-
-          <div class="flex flex-wrap gap-gutter-sm">
-
-            <a
-              href="../auth/Auth.html"
-              class="px-gutter-md py-2.5 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md"
-            >
-              Change Password
-            </a>
-
-            <a
-              href="../auth/Auth.html"
-              class="px-gutter-md py-2.5 rounded-md bg-accent-container text-on-accent-container font-label text-label-md"
-            >
-              Log Out
-            </a>
-
-          </div>
-
+          <form id="password-form" onsubmit="savePassword(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" novalidate>
+            <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Current password</span>
+              <input type="password" name="currentPassword" autocomplete="current-password" class="px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface"></label>
+            <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">New password</span>
+              <input type="password" name="newPassword" autocomplete="new-password" class="px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface"></label>
+            <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Confirm new password</span>
+              <input type="password" name="confirmPassword" autocomplete="new-password" class="px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface"></label>
+            <div class="sm:col-span-3 flex justify-end">
+              <button type="submit" class="px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Update Password</button>
+            </div>
+          </form>
         </section>
 
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-title text-title-lg text-on-surface">Session</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Sign out of Kolekt on this device.</p>
+          </div>
+          <button type="button" onclick="Kolekt.logout()" class="px-gutter-md py-2.5 rounded-md bg-accent-container text-on-accent-container font-label text-label-md">Log Out</button>
+        </section>
       </main>
     </div>
 
@@ -383,20 +341,67 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-    });
 
-    function saveProfile(event) {
-      event.preventDefault();
-
-      const status = document.getElementById('profile-status');
-
-      status.textContent =
-        'Profile saving is not connected yet. Your changes have not been saved.';
-
-      status.classList.remove('hidden');
+    function addBellBadges() {
+      document.querySelectorAll('a[href$="notifications/Notifications.html"], a[href="Notifications.html"]').forEach(a => {
+        if (a.querySelector('[data-unread-badge]')) return;
+        a.classList.add('relative');
+        const b = document.createElement('span');
+        b.setAttribute('data-unread-badge', '');
+        b.className = 'hidden ml-auto min-w-[20px] px-1.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm text-center';
+        if (a.closest('header')) b.className = 'hidden absolute -top-1 -right-1 min-w-[18px] px-1 rounded-full bg-accent text-on-accent font-label text-label-sm text-center';
+        a.appendChild(b);
+      });
     }
+
+    const K = Kolekt;
+    function setStatus(msg, ok) {
+      const el = document.getElementById('profile-status');
+      el.textContent = msg; el.classList.remove('hidden');
+      el.style.color = ok ? '#005142' : '#93000A';
+    }
+    function fillProfile(u) {
+      const f = document.getElementById('profile-form');
+      f.name.value = u.name; f.email.value = u.email; f.phone.value = u.phone; f.preferredCurrency.value = u.preferredCurrency;
+      document.querySelectorAll('[data-user-name]').forEach(el => el.textContent = u.name);
+    }
+    async function saveProfile(event) {
+      event.preventDefault();
+      const f = event.target;
+      K.clearFieldErrors(f);
+      document.getElementById('profile-status').classList.add('hidden');
+      const body = { name: f.name.value.trim(), email: f.email.value.trim(), phone: K.normalizePhone(f.phone.value), preferredCurrency: f.preferredCurrency.value };
+      if (!K.isValidPhone(body.phone)) { K.showFieldErrors(f, { phone: 'Use international format, like +2348031234567.' }); return; }
+      const btn = f.querySelector('button[type="submit"]');
+      K.setBusy(btn, true, 'Saving…');
+      try {
+        const d = await K.api('/users/me', { method: 'PATCH', body });
+        fillProfile(d.user); setStatus('Profile saved.', true);
+      } catch (e) {
+        if (e.fields) K.showFieldErrors(f, e.fields); else setStatus(e.message || 'Could not save changes.', false);
+      }
+      K.setBusy(btn, false);
+    }
+    async function savePassword(event) {
+      event.preventDefault();
+      const f = event.target;
+      K.clearFieldErrors(f);
+      const body = { currentPassword: f.currentPassword.value, newPassword: f.newPassword.value, confirmPassword: f.confirmPassword.value };
+      if (body.newPassword.length < 8) { K.showFieldErrors(f, { newPassword: 'Password must be at least 8 characters.' }); return; }
+      if (body.newPassword !== body.confirmPassword) { K.showFieldErrors(f, { confirmPassword: 'Passwords do not match.' }); return; }
+      const btn = f.querySelector('button[type="submit"]');
+      K.setBusy(btn, true, 'Updating…');
+      try { await K.api('/users/me/password', { method: 'PATCH', body }); f.reset(); K.toast('Password updated', 'success'); }
+      catch (e) { if (e.fields) K.showFieldErrors(f, e.fields); else K.toast(e.message || 'Could not update password', 'error'); }
+      K.setBusy(btn, false);
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      addBellBadges();
+      await K.requireAuth();
+      try { const d = await K.api('/users/me'); fillProfile(d.user); } catch (e) { K.toast(e.message || 'Could not load profile', 'error'); }
+      K.refreshBadge();
+    });
   </script>
 
 </body>

@@ -198,7 +198,7 @@
       <!-- Main Content -->
       <main class="flex-1 max-w-3xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
 
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <section id="pay-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
 
           <!-- Checkout Form -->
           <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
@@ -215,12 +215,12 @@
 
               <div>
                 <p class="font-body text-body-sm text-on-surface-variant">Group</p>
-                <p class="font-title text-title-md text-on-surface">Group details will appear here</p>
+                <p id="pay-group" class="font-title text-title-md text-on-surface">Loading group...</p>
               </div>
 
               <div class="text-right shrink-0">
                 <p class="font-body text-body-sm text-on-surface-variant">Outstanding</p>
-                <p class="font-label text-label-lg text-on-surface">—</p>
+                <p id="pay-owing" class="font-label text-label-lg text-on-surface tabular-nums">—</p>
               </div>
 
             </div>
@@ -228,13 +228,13 @@
             <!-- Amount -->
             <label class="flex flex-col gap-gutter-xs">
 
-              <span class="font-label text-label-md text-on-surface">Amount to pay (₦ NGN)</span>
+              <span id="amount-label" class="font-label text-label-md text-on-surface">Amount to pay</span>
 
               <input
                 id="pay-amount"
                 type="number"
                 min="1"
-                step="1"
+                step="0.01"
                 placeholder="Enter contribution amount"
                 inputmode="decimal"
                 oninput="updateSummary()"
@@ -251,22 +251,22 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
 
                 <label class="p-3 rounded-md border border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
-                  <input type="radio" name="method" value="Card" class="text-primary focus:ring-primary">
+                  <input type="radio" name="method" checked value="card" class="text-primary focus:ring-primary">
                   <span class="font-label text-label-md">Debit / Credit Card</span>
                 </label>
 
                 <label class="p-3 rounded-md border border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
-                  <input type="radio" name="method" value="Bank Transfer" class="text-primary focus:ring-primary">
+                  <input type="radio" name="method" value="bank_transfer" class="text-primary focus:ring-primary">
                   <span class="font-label text-label-md">Bank Transfer</span>
                 </label>
 
                 <label class="p-3 rounded-md border border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
-                  <input type="radio" name="method" value="USSD" class="text-primary focus:ring-primary">
+                  <input type="radio" name="method" value="ussd" class="text-primary focus:ring-primary">
                   <span class="font-label text-label-md">USSD Code</span>
                 </label>
 
                 <label class="p-3 rounded-md border border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm cursor-pointer hover:border-primary">
-                  <input type="radio" name="method" value="Mobile Money" class="text-primary focus:ring-primary">
+                  <input type="radio" name="method" value="mobile_money" class="text-primary focus:ring-primary">
                   <span class="font-label text-label-md">Mobile Money</span>
                 </label>
 
@@ -287,7 +287,7 @@
 
                 <div class="flex justify-between gap-3">
                   <span class="text-on-surface-variant">Group</span>
-                  <span class="font-label text-on-surface text-right">Not selected</span>
+                  <span id="sum-group" class="font-label text-on-surface text-right">—</span>
                 </div>
 
                 <div class="flex justify-between gap-3">
@@ -297,7 +297,7 @@
 
                 <div class="flex justify-between gap-3">
                   <span class="text-on-surface-variant">Platform fee</span>
-                  <span class="font-label text-on-surface">Calculated at checkout</span>
+                  <span class="font-label text-on-surface">Shown on the payment page</span>
                 </div>
 
                 <div class="pt-gutter-sm border-t border-outline-variant flex justify-between">
@@ -313,15 +313,13 @@
 
               <button
                 type="button"
-                onclick="showPaymentMessage()"
+                id="pay-btn" onclick="startPayment()"
                 class="w-full py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg"
               >
                 Continue to Payment
               </button>
 
-              <p class="text-center font-body text-body-sm text-on-surface-variant">
-                
-              </p>
+              <p id="pay-error" role="alert" class="hidden text-center font-body text-body-sm" style="color:#93000A"></p>
 
             </div>
 
@@ -329,21 +327,17 @@
 
         </section>
 
-        <!-- Payment Integration Notice -->
-        <section id="payment-notice" class="hidden bg-warning-container border border-outline-variant rounded-xl p-gutter-lg flex items-start gap-gutter-sm" role="status">
-
-          <i data-lucide="info" class="w-5 h-5 text-on-warning-container shrink-0 mt-0.5" aria-hidden="true"></i>
-
-          <div>
-            <p class="font-label text-label-lg text-on-warning-container">
-              Payment integration pending
-            </p>
-
-            <p class="font-body text-body-sm text-on-warning-container mt-1">
-              This checkout interface is ready for integration, but no payment provider is connected yet. No payment has been initiated and no money has been charged.
-            </p>
+        <!-- Payment result (after returning from Paystack) -->
+        <section id="pay-result" class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-sm" role="status">
+          <div id="res-icon" class="w-14 h-14 rounded-full flex items-center justify-center"></div>
+          <h2 id="res-title" class="font-headline text-headline-sm text-on-surface"></h2>
+          <p id="res-body" class="font-body text-body-md text-on-surface-variant max-w-md"></p>
+          <div id="res-receipt" class="hidden w-full max-w-sm p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant text-left flex flex-col gap-gutter-xs text-body-md"></div>
+          <div class="flex flex-wrap justify-center gap-gutter-sm mt-gutter-sm">
+            <a id="res-retry" href="#" class="hidden px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Try again</a>
+            <a id="res-group" href="#" class="hidden px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Back to group</a>
+            <a href="../transactions/Transactions.html" class="px-gutter-lg py-2.5 rounded-md border border-outline-variant font-label text-label-lg">View transactions</a>
           </div>
-
         </section>
 
       </main>
@@ -381,41 +375,100 @@
 
   </div>
 
+  <script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-    });
-
+    const K = window.Kolekt;
+    const params = new URLSearchParams(location.search);
+    let GROUP = null, OWING = 0;
+    function showErr(msg) { const e = document.getElementById('pay-error'); e.textContent = msg || ''; e.classList.toggle('hidden', !msg); }
     function updateSummary() {
-      const amountInput = document.getElementById('pay-amount');
-      const amount = Number(amountInput.value);
-
-      const formatted = amount > 0
-        ? '₦' + amount.toLocaleString('en-NG')
-        : '—';
-
-      document.getElementById('sum-amount').textContent = formatted;
-      document.getElementById('sum-total').textContent = formatted;
+      const v = Number(document.getElementById('pay-amount').value);
+      const t = v > 0 && GROUP ? K.formatMoney(K.toMinor(v), GROUP.currency) : '—';
+      document.getElementById('sum-amount').textContent = t;
+      document.getElementById('sum-total').textContent = t;
     }
-
-    function showPaymentMessage() {
-      const amountInput = document.getElementById('pay-amount');
-      const notice = document.getElementById('payment-notice');
-
-      if (!amountInput.value || Number(amountInput.value) <= 0) {
-        amountInput.focus();
-        amountInput.reportValidity();
-        return;
+    async function loadGroup(id) {
+      const [g, m] = await Promise.all([K.api('/groups/' + encodeURIComponent(id)), K.api('/groups/' + encodeURIComponent(id) + '/members')]);
+      GROUP = g.group;
+      const mine = m.members.find(x => x.user.id === K.user().id);
+      OWING = mine ? Math.max(0, mine.amountDue - mine.amountPaid) : 0;
+      document.getElementById('pay-group').textContent = GROUP.name;
+      document.getElementById('sum-group').textContent = GROUP.name;
+      document.getElementById('pay-owing').textContent = K.formatMoney(OWING, GROUP.currency);
+      document.getElementById('amount-label').textContent = 'Amount to pay (' + GROUP.currency + ')';
+      const inp = document.getElementById('pay-amount');
+      inp.max = OWING / 100;
+      if (OWING > 0) inp.value = OWING / 100;
+      else if (GROUP.splitMode === 'custom') showErr('The group owner has not set your amount yet. You can pay once the split is set.');
+      else showErr('You have nothing outstanding in this group.');
+      document.getElementById('res-group').href = '../group-details/GroupDetails.html?id=' + encodeURIComponent(id);
+      updateSummary();
+    }
+    async function startPayment() {
+      showErr('');
+      if (!GROUP) return;
+      const inp = document.getElementById('pay-amount');
+      const v = Number(inp.value);
+      if (!(v > 0)) { showErr('Enter an amount to pay.'); inp.focus(); return; }
+      const minor = K.toMinor(v);
+      if (minor > OWING) { showErr('The most you can pay right now is ' + K.formatMoney(OWING, GROUP.currency) + '.'); return; }
+      const method = document.querySelector('input[name=method]:checked').value;
+      const btn = document.getElementById('pay-btn');
+      K.setBusy(btn, true, 'Starting payment...');
+      try {
+        const d = await K.api('/groups/' + encodeURIComponent(GROUP.id) + '/payments', { method: 'POST', body: { amount: minor, method } });
+        sessionStorage.setItem('kolekt_pay_group', GROUP.id);
+        location.href = d.checkoutUrl;
+      } catch (e) {
+        K.setBusy(btn, false);
+        showErr((e.fields && e.fields.amount) || (e.fields && e.fields.method) || e.message || 'Could not start the payment.');
       }
-
-      notice.classList.remove('hidden');
-      lucide.createIcons();
-
-      notice.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest'
-      });
     }
+    function result(kind, title, body, tx) {
+      document.getElementById('pay-form').classList.add('hidden');
+      const box = document.getElementById('pay-result'); box.classList.remove('hidden');
+      const cls = { success: 'bg-success-container text-on-success-container', failed: 'bg-accent-container text-on-accent-container', pending: 'bg-warning-container text-on-warning-container' }[kind];
+      const ic = { success: 'check-circle-2', failed: 'x-circle', pending: 'loader' }[kind];
+      const icon = document.getElementById('res-icon'); icon.className = 'w-14 h-14 rounded-full flex items-center justify-center ' + cls;
+      icon.innerHTML = '<i data-lucide="' + ic + '" class="w-7 h-7"></i>';
+      document.getElementById('res-title').textContent = title;
+      document.getElementById('res-body').textContent = body || '';
+      const rc = document.getElementById('res-receipt');
+      if (tx && kind === 'success') {
+        rc.classList.remove('hidden');
+        rc.innerHTML = [['Reference', tx.reference], ['Group', tx.groupName], ['Method', K.LABELS.method[tx.method] || tx.method], ['Amount', K.formatMoney(tx.amount, tx.currency)], ['Paid', K.fmtDate(tx.paidAt)]]
+          .map(r => '<div class="flex justify-between gap-3"><span class="text-on-surface-variant">' + r[0] + '</span><span class="font-label">' + K.esc(r[1]) + '</span></div>').join('');
+      } else rc.classList.add('hidden');
+      const gid = (tx && tx.groupId) || sessionStorage.getItem('kolekt_pay_group');
+      const retry = document.getElementById('res-retry'), back = document.getElementById('res-group');
+      if (gid) { retry.href = 'PaymentCheckout.html?groupId=' + encodeURIComponent(gid); back.href = '../group-details/GroupDetails.html?id=' + encodeURIComponent(gid); back.classList.toggle('hidden', false); }
+      retry.classList.toggle('hidden', !(kind === 'failed' && gid));
+      if (window.lucide) lucide.createIcons();
+    }
+    async function confirmPayment(ref) {
+      result('pending', 'Confirming your payment...', 'Please wait while we confirm with the payment provider.');
+      for (let i = 0; i < 20; i++) {
+        try {
+          const { transaction: tx } = await K.api('/payments/' + encodeURIComponent(ref));
+          if (tx.status === 'success') return result('success', 'Payment successful', 'Thank you. Your contribution has been recorded.', tx);
+          if (tx.status === 'failed') return result('failed', 'Payment failed', 'Your payment was not completed. No money was taken. You can try again.', tx);
+        } catch (e) {
+          if (e.code === 'NOT_FOUND') return result('failed', 'Payment not found', 'We could not find that payment.');
+        }
+        await new Promise(r => setTimeout(r, 3000));
+      }
+      result('pending', 'Still confirming', 'We are still confirming your payment. Check Transactions in a moment.');
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) lucide.createIcons();
+      await K.requireAuth();
+      const ref = params.get('reference') || params.get('trxref');
+      if (ref) return confirmPayment(ref);
+      const gid = params.get('groupId');
+      if (!gid) { document.getElementById('pay-group').textContent = 'No group selected'; showErr('Open this page from a group (Pay Contribution) to make a payment.'); return; }
+      try { await loadGroup(gid); } catch (e) { document.getElementById('pay-group').textContent = 'Group unavailable'; showErr(e.message || 'Could not load the group.'); }
+    });
   </script>
 
 </body>

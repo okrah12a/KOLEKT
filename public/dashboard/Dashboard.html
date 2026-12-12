@@ -122,6 +122,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script src="https://unpkg.com/lucide@latest"></script>
+<script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
 </head>
 
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -186,8 +188,8 @@
           <i data-lucide="user-round" class="w-5 h-5" aria-hidden="true"></i>
         </span>
         <div class="min-w-0 flex-1">
-          <p class="font-label text-label-lg text-on-surface">Welcome to Kolekt</p>
-          <p class="font-body text-body-sm text-on-surface-variant">Your account starts here</p>
+          <p class="font-label text-label-lg text-on-surface truncate" data-user-name>Welcome to Kolekt</p>
+          <button type="button" onclick="Kolekt.logout()" class="font-body text-body-sm text-primary hover:underline">Log out</button>
         </div>
       </div>
 
@@ -229,7 +231,7 @@
 
           <div>
             <h1 class="font-headline text-headline-md text-on-surface">
-              Welcome to Kolekt
+              Welcome, <span data-user-first>to Kolekt</span>
             </h1>
 
             <p class="font-body text-body-md text-on-surface-variant">
@@ -253,8 +255,11 @@
 
         </section>
 
+        <!-- Live dashboard data -->
+        <section id="dash-data" class="hidden flex flex-col gap-gutter-lg"></section>
+
         <!-- First-Time User Empty State -->
-        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl text-center flex flex-col items-center gap-gutter-md max-w-2xl w-full mx-auto my-gutter-lg">
+        <section id="dash-empty" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl text-center flex flex-col items-center gap-gutter-md max-w-2xl w-full mx-auto my-gutter-lg">
 
           <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container text-on-primary-container">
             <i data-lucide="sparkles" class="w-8 h-8" aria-hidden="true"></i>
@@ -287,7 +292,7 @@
         </section>
 
         <!-- Dashboard Features Preview -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md">
+        <section id="dash-features" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md">
 
           <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
 
@@ -387,8 +392,78 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+
+    function addBellBadges() {
+      document.querySelectorAll('a[href$="notifications/Notifications.html"], a[href="Notifications.html"]').forEach(a => {
+        if (a.querySelector('[data-unread-badge]')) return;
+        a.classList.add('relative');
+        const b = document.createElement('span');
+        b.setAttribute('data-unread-badge', '');
+        b.className = 'hidden ml-auto min-w-[20px] px-1.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm text-center';
+        if (a.closest('header')) b.className = 'hidden absolute -top-1 -right-1 min-w-[18px] px-1 rounded-full bg-accent text-on-accent font-label text-label-sm text-center';
+        a.appendChild(b);
+      });
+    }
+
+    const K = Kolekt;
+    function statCard(label, value, tone, href) {
+      return `<a href="${href}" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-1 hover:bg-surface-container-low">
+        <span class="font-body text-body-sm text-on-surface-variant">${label}</span>
+        <span class="font-headline text-headline-sm ${tone || 'text-on-surface'}">${value}</span></a>`;
+    }
+    function groupCard(g) {
+      const pct = g.targetAmount ? Math.min(100, Math.round(g.collectedAmount / g.targetAmount * 100)) : 0;
+      return `<a href="../group-details/GroupDetails.html?id=${encodeURIComponent(g.id)}" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-low">
+        <div class="flex items-start justify-between gap-2"><h3 class="font-title text-title-md text-on-surface">${K.esc(g.name)}</h3>
+          <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container">${g.role === 'owner' ? 'Owner' : 'Member'}</span></div>
+        <p class="font-body text-body-sm text-on-surface-variant">${K.esc(K.LABELS.category[g.category] || '')} · Due ${K.fmtDate(g.deadline)}</p>
+        <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-success" style="width:${pct}%"></div></div>
+        <div class="flex justify-between font-body text-body-sm text-on-surface-variant"><span>${K.formatMoney(g.collectedAmount, g.currency)} of ${K.formatMoney(g.targetAmount, g.currency)}</span><span>${pct}%</span></div></a>`;
+    }
+    function txRow(t) {
+      const tone = t.status === 'success' ? 'bg-success-container text-on-success-container' : t.status === 'failed' ? 'bg-error-container text-on-error-container' : 'bg-warning-container text-on-warning-container';
+      return `<div class="flex items-center justify-between gap-gutter-md p-gutter-md">
+        <div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">${K.esc(t.groupName)}</p>
+          <p class="font-body text-body-sm text-on-surface-variant">${K.esc(K.LABELS.method[t.method] || t.method)} · ${K.fmtDate(t.paidAt || t.createdAt)}</p></div>
+        <div class="text-right shrink-0"><p class="font-label text-label-lg text-on-surface">${K.formatMoney(t.amount, t.currency)}</p>
+          <span class="font-label text-label-sm px-2 py-0.5 rounded-full ${tone}">${K.esc(K.LABELS.status[t.status] || t.status)}</span></div></div>`;
+    }
+    async function loadDashboard() {
+      const d = await K.api('/dashboard');
+      const t = d.totals;
+      document.querySelectorAll('[data-user-name]').forEach(el => el.textContent = d.user.name);
+      document.querySelectorAll('[data-user-first]').forEach(el => el.textContent = d.user.name.split(' ')[0]);
+      document.querySelectorAll('[data-unread-badge]').forEach(el => { el.textContent = t.unreadNotifications; el.classList.toggle('hidden', !t.unreadNotifications); });
+      if (!d.groups.length && !d.recentTransactions.length) return; // keep first-time empty state
+      document.getElementById('dash-empty').classList.add('hidden');
+      const contributed = t.contributed.length ? t.contributed.map(c => K.formatMoney(c.amount, c.currency)).join(' · ') : 'Nothing yet';
+      const sec = document.getElementById('dash-data');
+      sec.classList.remove('hidden');
+      sec.innerHTML = `
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          ${statCard('Active groups', t.activeGroups, '', '../my-groups/MyGroups.html')}
+          ${statCard('You contributed', contributed, 'text-success', '../transactions/Transactions.html')}
+          ${statCard('Join requests to review', t.pendingJoinRequests, t.pendingJoinRequests ? 'text-primary' : '', '../my-groups/MyGroups.html?role=owner')}
+          ${statCard('Unread notifications', t.unreadNotifications, t.unreadNotifications ? 'text-primary' : '', '../notifications/Notifications.html')}
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between"><h2 class="font-title text-title-lg text-on-surface">Your groups</h2>
+            <a href="../my-groups/MyGroups.html" class="font-label text-label-md text-primary hover:underline">View all</a></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md">${d.groups.map(groupCard).join('') || '<p class="font-body text-body-md text-on-surface-variant">No groups yet.</p>'}</div>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between"><h2 class="font-title text-title-lg text-on-surface">Recent transactions</h2>
+            <a href="../transactions/Transactions.html" class="font-label text-label-md text-primary hover:underline">View all</a></div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant">${d.recentTransactions.map(txRow).join('') || '<p class="p-gutter-md font-body text-body-md text-on-surface-variant">No payments yet.</p>'}</div>
+        </div>`;
+      document.getElementById('dash-features').classList.add('hidden');
       lucide.createIcons();
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      addBellBadges();
+      await K.requireAuth();
+      try { await loadDashboard(); } catch (e) { K.toast(e.message || 'Could not load dashboard', 'error'); }
     });
   </script>
 

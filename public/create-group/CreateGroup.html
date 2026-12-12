@@ -215,11 +215,11 @@
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md">Group category</span>
                 <select id="cg-cat" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest focus:border-primary focus:outline-none">
-                  <option value="Trips & Events">Trips &amp; Events</option>
-                  <option value="Clubs & Associations">Clubs &amp; Associations</option>
-                  <option value="Family & Friends">Family &amp; Friends</option>
-                  <option value="Workplace">Workplace</option>
-                  <option value="Community Project">Community Project</option>
+                  <option value="trips_events">Trips &amp; Events</option>
+                  <option value="clubs_associations">Clubs &amp; Associations</option>
+                  <option value="family_friends">Family &amp; Friends</option>
+                  <option value="workplace">Workplace</option>
+                  <option value="community_project">Community Project</option>
                 </select>
               </label>
 
@@ -234,19 +234,17 @@
           <div id="step-2" class="step-panel hidden flex flex-col gap-gutter-md">
             <div>
               <h1 class="font-headline text-headline-md">Set your financial target</h1>
-              <p class="font-body text-body-md text-on-surface-variant">Nigerian Naira (₦) is selected by default. You can choose any supported currency.</p>
+              <p class="font-body text-body-md text-on-surface-variant">Nigerian Naira (₦) is selected by default. Currency and target cannot be changed after the group is created.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md">Currency *</span>
                 <select id="cg-currency" onchange="recalcEqual()" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest">
-                  <option value="₦">NGN (₦)</option>
-                  <option value="$">USD ($)</option>
-                  <option value="£">GBP (£)</option>
-                  <option value="€">EUR (€)</option>
-                  <option value="GH₵">GHS (GH₵)</option>
-                  <option value="KSh">KES (KSh)</option>
+                  <option value="NGN">NGN (₦)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="GHS">GHS (GH₵)</option>
+                  <option value="KES">KES (KSh)</option>
                 </select>
               </label>
 
@@ -295,7 +293,7 @@
                 <i data-lucide="info" class="w-5 h-5 text-primary"></i>
                 <p class="font-label text-label-lg">Custom contribution amounts</p>
               </div>
-              <p class="font-body text-body-sm text-on-surface-variant">Individual contribution amounts can be assigned when members have joined the group. You can continue with this contribution structure and configure the amounts in the group workspace.</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Members don't exist yet, so per-member amounts are set later by you, from the Group Details page, once people have joined. Until you set them, members can't pay. The amounts must add up exactly to your target.</p>
             </div>
           </div>
 
@@ -320,9 +318,9 @@
             <label class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-md">Contribution frequency</span>
               <select id="cg-freq" class="w-full px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest">
-                <option value="One-time target">One-time target</option>
-                <option value="Weekly installments">Weekly installments</option>
-                <option value="Monthly installments">Monthly installments</option>
+                <option value="one_time">One-time target</option>
+                <option value="weekly">Weekly installments</option>
+                <option value="monthly">Monthly installments</option>
               </select>
             </label>
           </div>
@@ -411,7 +409,16 @@
             </div>
           </div>
 
-          <!-- Error / Integration Message -->
+          <!-- Success -->
+          <div id="create-success" class="hidden p-gutter-lg rounded-lg bg-success-container text-on-success-container flex flex-col gap-gutter-sm" role="status">
+            <p class="font-label text-label-lg">Group created. Share this code so people can ask to join:</p>
+            <div class="flex items-center gap-gutter-sm">
+              <code id="new-code" class="font-mono text-title-lg tracking-wider"></code>
+              <button type="button" id="copy-code" class="px-3 py-1.5 rounded-md bg-surface-container-lowest border border-outline-variant font-label text-label-md">Copy</button>
+            </div>
+            <p class="font-body text-body-sm">Taking you to your group...</p>
+          </div>
+          <!-- Error message -->
           <div id="wizard-error" role="alert" class="hidden p-3 rounded-md bg-accent-container text-on-accent-container font-body text-body-sm"></div>
 
           <!-- Wizard Controls -->
@@ -459,7 +466,10 @@
     </nav>
   </div>
 
+  <script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
   <script>
+
     let step = 1;
     let splitMode = 'equal';
 
@@ -473,8 +483,9 @@
     ];
 
     document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       recalcEqual();
+      Kolekt.requireAuth();
     });
 
     function updateStepUI() {
@@ -606,41 +617,65 @@
       const currency = document.getElementById('cg-currency').value;
       const target = Number(document.getElementById('cg-target').value) || 0;
       const members = Number(document.getElementById('cg-members').value);
-
-      document.getElementById('rev-name').textContent =
-        document.getElementById('cg-name').value.trim() || '—';
-
-      document.getElementById('rev-cat').textContent =
-        document.getElementById('cg-cat').value;
-
-      document.getElementById('rev-target').textContent =
-        currency + target.toLocaleString();
-
-      document.getElementById('rev-split').textContent =
-        splitMode === 'equal'
-          ? `${currency}${(target / members).toLocaleString(undefined, { maximumFractionDigits: 2 })} per member`
-          : 'Custom per-member amounts';
-
-      document.getElementById('rev-deadline').textContent =
-        document.getElementById('cg-deadline').value || 'Not set';
-
-      document.getElementById('rev-frequency').textContent =
-        document.getElementById('cg-freq').value;
-
-      document.getElementById('rev-chat').textContent =
-        document.getElementById('cg-chat').checked ? 'Enabled' : 'Disabled';
-
-      document.getElementById('rev-reminders').textContent =
-        document.getElementById('cg-reminders').checked ? 'Enabled' : 'Disabled';
+      const sel = (id) => { const s = document.getElementById(id); return s.options[s.selectedIndex].text; };
+      document.getElementById('rev-name').textContent = document.getElementById('cg-name').value.trim() || '—';
+      document.getElementById('rev-cat').textContent = sel('cg-cat');
+      document.getElementById('rev-target').textContent = Kolekt.formatMoney(Kolekt.toMinor(target), currency);
+      document.getElementById('rev-split').textContent = splitMode === 'equal'
+        ? Kolekt.formatMoney(Math.floor(Kolekt.toMinor(target) / members), currency) + ' per member'
+        : 'Custom per-member amounts (set later)';
+      document.getElementById('rev-deadline').textContent = document.getElementById('cg-deadline').value || 'Not set';
+      document.getElementById('rev-frequency').textContent = sel('cg-freq');
+      document.getElementById('rev-chat').textContent = document.getElementById('cg-chat').checked ? 'Enabled' : 'Disabled';
+      document.getElementById('rev-reminders').textContent = document.getElementById('cg-reminders').checked ? 'Enabled' : 'Disabled';
     }
-
-    function createGroup() {
+    const FIELD_STEP = { name: 1, description: 1, category: 1, image: 1, currency: 2, targetAmount: 2, splitMode: 3, plannedMembers: 3, startDate: 4, deadline: 4, frequency: 4 };
+    async function createGroup() {
       clearError();
-
-      showError(
-        'Your group details are ready for submission. Group creation and unique group-code generation will become available when the backend is connected. No group has been created yet.'
-      );
+      const btn = document.getElementById('btn-create');
+      const fd = new FormData();
+      fd.append('name', document.getElementById('cg-name').value.trim());
+      const desc = document.getElementById('cg-desc').value.trim();
+      if (desc) fd.append('description', desc);
+      fd.append('category', document.getElementById('cg-cat').value);
+      fd.append('currency', document.getElementById('cg-currency').value);
+      fd.append('targetAmount', Kolekt.toMinor(document.getElementById('cg-target').value));
+      fd.append('splitMode', splitMode);
+      if (splitMode === 'equal') fd.append('plannedMembers', Number(document.getElementById('cg-members').value));
+      const start = document.getElementById('cg-start').value;
+      if (start) fd.append('startDate', start);
+      fd.append('deadline', document.getElementById('cg-deadline').value);
+      fd.append('frequency', document.getElementById('cg-freq').value);
+      fd.append('isPublic', document.getElementById('cg-visibility').checked);
+      fd.append('chatEnabled', document.getElementById('cg-chat').checked);
+      fd.append('remindersEnabled', document.getElementById('cg-reminders').checked);
+      const file = document.getElementById('cg-image').files[0];
+      if (file) {
+        if (file.size > 5 * 1024 * 1024) { showError('The cover image must be 5 MB or smaller.'); return; }
+        fd.append('image', file);
+      }
+      Kolekt.setBusy(btn, true, 'Creating...');
+      try {
+        const d = await Kolekt.api('/groups', { method: 'POST', form: fd });
+        document.getElementById('new-code').textContent = d.group.code;
+        document.getElementById('create-success').classList.remove('hidden');
+        document.getElementById('copy-code').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(d.group.code); Kolekt.toast('Code copied', 'success'); };
+        btn.classList.add('hidden'); document.getElementById('btn-back').classList.add('hidden');
+        setTimeout(() => { location.href = '../group-details/GroupDetails.html?id=' + encodeURIComponent(d.group.id); }, 3500);
+      } catch (e) {
+        Kolekt.setBusy(btn, false);
+        const f = e.fields || {};
+        const keys = Object.keys(f);
+        if (keys.length) {
+          step = Math.min.apply(null, keys.map(k => FIELD_STEP[k] || 1));
+          updateStepUI();
+          showError(keys.map(k => f[k]).join(' '));
+        } else {
+          showError(e.code === 'PAYLOAD_TOO_LARGE' ? 'The cover image must be 5 MB or smaller.' : (e.message || 'Could not create the group. Please try again.'));
+        }
+      }
     }
+
   </script>
 </body>
 </html>

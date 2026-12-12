@@ -195,8 +195,19 @@
 
         </section>
 
+        <!-- Filters -->
+        <div id="mg-filters" role="tablist" class="flex items-center gap-gutter-sm border-b border-outline-variant overflow-x-auto">
+          <button type="button" data-f="all" class="mg-tab px-gutter-md py-3 border-b-2 border-primary text-primary font-label text-label-lg whitespace-nowrap">All</button>
+          <button type="button" data-f="owner" class="mg-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg whitespace-nowrap">Owned by me</button>
+          <button type="button" data-f="member" class="mg-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg whitespace-nowrap">Joined</button>
+          <button type="button" data-f="pending" class="mg-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant font-label text-label-lg whitespace-nowrap">Pending requests</button>
+        </div>
+        <div id="mg-error" role="alert" class="hidden p-3 rounded-md bg-accent-container text-on-accent-container font-body text-body-sm"></div>
+        <div id="mg-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md"></div>
+        <div id="mg-more" class="hidden text-center"><button type="button" class="px-gutter-lg py-2.5 rounded-md border border-outline-variant font-label text-label-lg hover:bg-surface-container-low">Load more</button></div>
+
         <!-- First-Time Empty State -->
-        <section class="flex-1 flex items-center justify-center py-10 sm:py-16">
+        <section id="mg-empty" class="hidden flex-1 flex items-center justify-center py-10 sm:py-16">
 
           <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 sm:p-12 text-center flex flex-col items-center gap-gutter-md max-w-xl w-full">
 
@@ -273,9 +284,55 @@
 
   </div>
 
+  <script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
+    const K = window.Kolekt;
+    let filter = 'all', pageNo = 1, items = [];
+    function card(g, pending) {
+      const pct = g.targetAmount ? Math.min(100, Math.round(g.collectedAmount / g.targetAmount * 100)) : 0;
+      const badge = pending
+        ? '<span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Awaiting approval</span>'
+        : '<span class="px-2 py-0.5 rounded-full ' + (g.role === 'owner' ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container text-on-surface-variant') + ' font-label text-label-sm">' + (g.role === 'owner' ? 'Owner' : 'Member') + '</span>';
+      const tag = pending ? 'div' : 'a';
+      const href = pending ? '' : ' href="../group-details/GroupDetails.html?id=' + encodeURIComponent(g.id) + '"';
+      return '<' + tag + href + ' class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm hover:border-primary transition-colors">' +
+        '<div class="flex items-start justify-between gap-2"><h3 class="font-title text-title-md text-on-surface">' + K.esc(g.name) + '</h3>' + badge + '</div>' +
+        '<p class="font-body text-body-sm text-on-surface-variant">' + K.esc(K.LABELS.category[g.category] || '') + '</p>' +
+        (pending ? '' :
+          '<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-success" style="width:' + pct + '%"></div></div>' +
+          '<div class="flex justify-between font-body text-body-sm text-on-surface-variant"><span>' + K.formatMoney(g.collectedAmount, g.currency) + ' of ' + K.formatMoney(g.targetAmount, g.currency) + '</span><span>' + pct + '%</span></div>') +
+        '<div class="flex justify-between font-body text-body-sm text-on-surface-variant mt-1"><span>' + (pending ? 'Request sent' : g.memberCount + (g.plannedMembers ? ' / ' + g.plannedMembers : '') + ' members') + '</span><span>Due ' + K.fmtDate(g.deadline) + '</span></div>' +
+        '</' + tag + '>';
+    }
+    async function load(reset) {
+      if (reset) { pageNo = 1; items = []; }
+      const err = document.getElementById('mg-error'); err.classList.add('hidden');
+      const q = new URLSearchParams({ page: pageNo, limit: 12 });
+      if (filter === 'pending') q.set('status', 'pending'); else if (filter !== 'all') q.set('role', filter);
+      try {
+        const d = await K.api('/groups?' + q);
+        items = items.concat(d.groups);
+        document.getElementById('mg-list').innerHTML = items.map(g => card(g, filter === 'pending')).join('');
+        document.getElementById('mg-empty').classList.toggle('hidden', items.length > 0);
+        document.getElementById('mg-more').classList.toggle('hidden', items.length >= d.pagination.total);
+        if (window.lucide) lucide.createIcons();
+      } catch (e) { err.textContent = e.message || 'Could not load your groups.'; err.classList.remove('hidden'); }
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) lucide.createIcons();
+      await K.requireAuth();
+      document.querySelectorAll('.mg-tab').forEach(b => b.addEventListener('click', () => {
+        filter = b.dataset.f;
+        document.querySelectorAll('.mg-tab').forEach(t => {
+          const on = t === b;
+          t.classList.toggle('border-primary', on); t.classList.toggle('text-primary', on);
+          t.classList.toggle('border-transparent', !on); t.classList.toggle('text-on-surface-variant', !on);
+        });
+        load(true);
+      }));
+      document.querySelector('#mg-more button').addEventListener('click', () => { pageNo++; load(false); });
+      load(true);
     });
   </script>
 

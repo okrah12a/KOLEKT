@@ -23,6 +23,8 @@ app.use(express.json({ limit: '10kb' }));
 app.use(cookieParser());
 
 app.use('/api/v1', routes);
+const path = require('path');
+app.use(express.static(path.join(__dirname, 'client')));git 
 
 app.use(notFound);
 app.use(errorHandler);

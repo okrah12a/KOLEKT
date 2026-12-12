@@ -176,268 +176,258 @@
       <!-- Main Content -->
       <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
 
+        <!-- Loading / error / waiting state -->
+        <section id="gd-state" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <p class="font-title text-title-md text-on-surface-variant">Loading group…</p>
+        </section>
+
+        <div id="gd-root" class="hidden flex flex-col gap-gutter-lg">
+
         <!-- Group Header Card -->
         <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
-
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
-
-            <div class="flex items-start gap-gutter-md">
-              <div class="w-16 h-16 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <div class="flex items-start gap-gutter-md min-w-0">
+              <div id="gd-avatar" class="w-16 h-16 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0 overflow-hidden">
                 <i data-lucide="users" class="w-8 h-8"></i>
               </div>
-
-              <div>
-                <h1 class="font-headline text-headline-md text-on-surface">Group Details</h1>
-                <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
-                  Group information, contributions and conversations will appear here.
-                </p>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h1 id="gd-name" class="font-headline text-headline-md text-on-surface break-words"></h1>
+                  <span id="gd-role" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"></span>
+                </div>
+                <p id="gd-sub" class="font-body text-body-md text-on-surface-variant mt-gutter-xs"></p>
+                <div class="mt-gutter-xs inline-flex items-center gap-gutter-xs">
+                  <span class="font-body text-body-sm text-on-surface-variant">Group code</span>
+                  <code id="gd-code" class="font-mono text-mono-md px-2 py-0.5 rounded bg-surface-container text-on-surface"></code>
+                  <button type="button" id="gd-copy" class="inline-flex items-center gap-1 text-primary font-label text-label-md hover:underline">
+                    <i data-lucide="copy" class="w-4 h-4"></i> Copy
+                  </button>
+                </div>
               </div>
             </div>
-
             <div class="flex flex-wrap items-center gap-gutter-sm">
-              <a href="../create-group/CreateGroup.html" class="px-3 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center gap-1.5">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                Create a Group
+              <a href="../my-groups/MyGroups.html" class="px-3 py-2 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md inline-flex items-center gap-1.5">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> My Groups
+              </a>
+              <a id="gd-pay-top" href="#" class="hidden px-3 py-2 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center gap-1.5">
+                <i data-lucide="wallet" class="w-4 h-4"></i> Pay Contribution
               </a>
             </div>
-
           </div>
-
           <!-- Tabs -->
           <div role="tablist" aria-label="Group workspace sections" class="flex items-center gap-gutter-sm border-b border-outline-variant overflow-x-auto pt-gutter-xs">
-
-            <button type="button" role="tab" aria-selected="true" onclick="switchTab('overview', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-primary text-primary font-label text-label-lg whitespace-nowrap">
-              Overview
+            <button type="button" role="tab" aria-selected="true" onclick="switchTab('overview', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-primary text-primary font-label text-label-lg whitespace-nowrap">Overview</button>
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab('members', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap inline-flex items-center gap-1.5">
+              <span>Members</span><span id="gd-req-badge" class="hidden px-1.5 rounded-full bg-accent text-on-accent font-label text-label-sm"></span>
             </button>
-
-            <button type="button" role="tab" aria-selected="false" onclick="switchTab('members', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap">
-              Members
-            </button>
-
-            <button type="button" role="tab" aria-selected="false" onclick="switchTab('contributions', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap">
-              Contributions
-            </button>
-
+            <button type="button" role="tab" aria-selected="false" onclick="switchTab('contributions', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap">Contributions</button>
             <button type="button" role="tab" aria-selected="false" onclick="switchTab('chat', this)" class="gd-tab px-gutter-md py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap inline-flex items-center gap-1.5">
               <span>Group Chat</span>
             </button>
-
           </div>
         </section>
 
         <!-- TAB 1: OVERVIEW -->
         <section id="panel-overview" class="gd-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
-
           <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
-
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-
               <div class="p-gutter-md rounded-lg bg-surface-container-low">
                 <p class="font-body text-body-sm text-on-surface-variant">Financial Target</p>
-                <p class="font-headline text-headline-sm text-on-surface mt-1">—</p>
+                <p id="ov-target" class="font-headline text-headline-sm text-on-surface mt-1">—</p>
               </div>
-
               <div class="p-gutter-md rounded-lg bg-success-container/60">
                 <p class="font-body text-body-sm text-on-success-container">Total Collected</p>
-                <p class="font-headline text-headline-sm text-on-success-container mt-1">—</p>
+                <p id="ov-collected" class="font-headline text-headline-sm text-on-success-container mt-1">—</p>
               </div>
-
               <div class="p-gutter-md rounded-lg bg-warning-container/60">
                 <p class="font-body text-body-sm text-on-warning-container">Outstanding</p>
-                <p class="font-headline text-headline-sm text-on-warning-container mt-1">—</p>
+                <p id="ov-outstanding" class="font-headline text-headline-sm text-on-warning-container mt-1">—</p>
               </div>
-
             </div>
-
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center justify-between">
                 <span class="font-label text-label-lg text-on-surface">Collection Progress</span>
-                <span class="font-label text-label-lg text-on-surface-variant">—</span>
+                <span id="ov-pct" class="font-label text-label-lg text-on-surface-variant">0%</span>
               </div>
-
               <div class="w-full h-3.5 rounded-full bg-surface-container overflow-hidden">
-                <div class="h-full rounded-full bg-success" style="width: 0%"></div>
+                <div id="ov-bar" class="h-full rounded-full bg-success" style="width: 0%"></div>
               </div>
-
-              <p class="font-body text-body-sm text-on-surface-variant">
-                Progress will update as group contributions are recorded.
-              </p>
             </div>
-
+            <dl id="ov-facts" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md border-t border-outline-variant pt-gutter-lg"></dl>
             <div class="border-t border-outline-variant pt-gutter-lg">
               <h2 class="font-title text-title-md text-on-surface mb-gutter-xs">About this group</h2>
-              <p class="font-body text-body-md text-on-surface-variant">
-                Group description and other information will appear here once a group has been created or joined.
-              </p>
+              <p id="ov-desc" class="font-body text-body-md text-on-surface-variant whitespace-pre-line"></p>
             </div>
-
-            <div class="flex flex-col items-center text-center py-gutter-lg gap-gutter-sm">
-              <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
-                <i data-lucide="users" class="w-6 h-6"></i>
-              </div>
-              <p class="font-title text-title-md text-on-surface">Your group workspace is ready</p>
-              <p class="font-body text-body-sm text-on-surface-variant max-w-md">
-                Create a group or join an existing one to see its target, members and contribution progress.
-              </p>
-              <a href="../my-groups/MyGroups.html" class="text-primary font-label text-label-md hover:underline mt-1">
-                Go to My Groups
-              </a>
-            </div>
-
           </div>
 
           <!-- Contribution Summary -->
           <div class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
-
             <div>
               <h2 class="font-title text-title-lg text-on-surface">Your Contribution</h2>
-              <p class="font-body text-body-md text-on-surface-variant mt-1">
-                Your assigned contribution will appear here when you join a group.
-              </p>
+              <p class="font-body text-body-md text-on-surface-variant mt-1">Your share of this collection.</p>
             </div>
-
             <div class="p-gutter-md rounded-lg bg-surface-container-low flex flex-col gap-1">
               <p class="font-body text-body-sm text-on-surface-variant">Assigned Amount</p>
-              <p class="font-headline text-headline-sm text-on-surface">—</p>
+              <p id="yc-due" class="font-headline text-headline-sm text-on-surface">—</p>
             </div>
-
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+                <p class="font-body text-body-sm text-on-surface-variant">Paid</p>
+                <p id="yc-paid" class="font-label text-label-lg text-on-surface">—</p>
+              </div>
+              <div class="p-gutter-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+                <p class="font-body text-body-sm text-on-surface-variant">Outstanding</p>
+                <p id="yc-owe" class="font-label text-label-lg text-on-surface">—</p>
+              </div>
+            </div>
             <div class="p-gutter-md rounded-lg bg-surface-container-low flex flex-col gap-1">
               <p class="font-body text-body-sm text-on-surface-variant">Payment Status</p>
-              <p class="font-label text-label-lg text-on-surface-variant">No payment records yet</p>
+              <p id="yc-status" class="font-label text-label-lg text-on-surface-variant">—</p>
             </div>
-
             <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
               <p class="font-label text-label-md text-on-surface-variant">Group Actions</p>
-
-              <button type="button" disabled class="w-full py-2.5 rounded-md bg-surface-container text-on-surface-variant font-label text-label-md opacity-60 cursor-not-allowed">
-                Pay Contribution
-              </button>
-
-              <button type="button" disabled class="w-full py-2.5 rounded-md border border-outline-variant text-on-surface-variant font-label text-label-md opacity-60 cursor-not-allowed">
-                Edit Group Details
-              </button>
-
+              <a id="act-pay" href="#" class="w-full py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md text-center">Pay Contribution</a>
+              <p id="act-pay-note" class="hidden font-body text-body-sm text-on-surface-variant"></p>
+              <button type="button" id="act-edit" class="hidden w-full py-2.5 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md">Edit Group Details</button>
+              <button type="button" id="act-leave" class="hidden w-full py-2.5 rounded-md border border-outline-variant text-error hover:bg-error-container font-label text-label-md">Leave Group</button>
             </div>
           </div>
-
         </section>
 
         <!-- TAB 2: MEMBERS -->
-        <section id="panel-members" class="gd-panel hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <section id="panel-members" class="gd-panel hidden flex flex-col gap-gutter-lg">
 
-          <div class="flex items-center justify-between gap-gutter-md">
+          <div id="req-card" class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface">Join Requests</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">People who entered your group code and are waiting for approval.</p>
+            </div>
+            <ul id="req-list" class="flex flex-col divide-y divide-outline-variant"></ul>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
             <div>
               <h2 class="font-title text-title-lg text-on-surface">Group Members</h2>
-              <p class="font-body text-body-sm text-on-surface-variant mt-1">Members who join this group will appear here.</p>
+              <p id="mem-sub" class="font-body text-body-sm text-on-surface-variant mt-1"></p>
             </div>
+            <ul id="mem-list" class="flex flex-col divide-y divide-outline-variant"></ul>
           </div>
 
-          <div class="py-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
-            <div class="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center">
-              <i data-lucide="user-round-plus" class="w-7 h-7"></i>
+          <div id="split-card" class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface">Custom Split</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">Set what each approved member owes. Amounts must add up exactly to the target. Members cannot pay until this is set. Send it again if you approve someone new.</p>
             </div>
-
-            <h3 class="font-title text-title-md text-on-surface">No members to display</h3>
-
-            <p class="font-body text-body-sm text-on-surface-variant max-w-sm">
-              When people create or join a group, their membership details will appear in this section.
-            </p>
-
-            <a href="../my-groups/MyGroups.html" class="text-primary font-label text-label-md hover:underline mt-1">
-              Go to My Groups
-            </a>
+            <form id="split-form" class="flex flex-col gap-gutter-sm" novalidate>
+              <div id="split-rows" class="flex flex-col gap-gutter-sm"></div>
+              <div class="flex items-center justify-between font-label text-label-lg pt-gutter-sm border-t border-outline-variant">
+                <span>Total <span id="split-total" class="tabular-nums">—</span> of <span id="split-target" class="tabular-nums">—</span></span>
+                <span id="split-diff" class="font-body text-body-sm"></span>
+              </div>
+              <p id="split-err" class="hidden font-body text-body-sm" style="color:#93000A"></p>
+              <button type="submit" class="self-start px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">Save Split</button>
+            </form>
           </div>
-
         </section>
 
         <!-- TAB 3: CONTRIBUTIONS -->
-        <section id="panel-contributions" class="gd-panel hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg overflow-x-auto">
-
-          <h2 class="font-title text-title-lg text-on-surface mb-1">Contribution Records</h2>
-          <p class="font-body text-body-sm text-on-surface-variant mb-gutter-md">
-            Payments and outstanding contributions will be listed here.
-          </p>
-
-          <table class="w-full text-left border-collapse min-w-[600px]">
-            <thead>
-              <tr class="border-b border-outline-variant text-body-sm text-on-surface-variant">
-                <th class="py-3 font-label">Member</th>
-                <th class="py-3 font-label">Paid</th>
-                <th class="py-3 font-label">Outstanding</th>
-                <th class="py-3 font-label">Reference</th>
-                <th class="py-3 font-label">Status</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td colspan="5" class="py-gutter-xl text-center">
-                  <div class="flex flex-col items-center gap-gutter-sm">
-                    <i data-lucide="receipt" class="w-8 h-8 text-on-surface-variant"></i>
-                    <p class="font-title text-title-md text-on-surface">No contribution records yet</p>
-                    <p class="font-body text-body-sm text-on-surface-variant">
-                      Payment records will appear here when group members make contributions.
-                    </p>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
+        <section id="panel-contributions" class="gd-panel hidden flex flex-col gap-gutter-lg">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg overflow-x-auto">
+            <h2 class="font-title text-title-lg text-on-surface mb-1">Contribution Records</h2>
+            <p class="font-body text-body-sm text-on-surface-variant mb-gutter-md">What each member has paid and still owes.</p>
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="border-b border-outline-variant text-body-sm text-on-surface-variant">
+                  <th class="py-3 font-label">Member</th>
+                  <th class="py-3 font-label">Assigned</th>
+                  <th class="py-3 font-label">Paid</th>
+                  <th class="py-3 font-label">Outstanding</th>
+                  <th class="py-3 font-label">Status</th>
+                </tr>
+              </thead>
+              <tbody id="contrib-body"></tbody>
+            </table>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg overflow-x-auto">
+            <h2 class="font-title text-title-lg text-on-surface mb-1">Your Payments</h2>
+            <p class="font-body text-body-sm text-on-surface-variant mb-gutter-md">Your own payment references for this group.</p>
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="border-b border-outline-variant text-body-sm text-on-surface-variant">
+                  <th class="py-3 font-label">Reference</th>
+                  <th class="py-3 font-label">Amount</th>
+                  <th class="py-3 font-label">Method</th>
+                  <th class="py-3 font-label">Date</th>
+                  <th class="py-3 font-label">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tx-body"></tbody>
+            </table>
+          </div>
         </section>
 
         <!-- TAB 4: GROUP CHAT -->
         <section id="panel-chat" class="gd-panel hidden bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col overflow-hidden">
-
           <div class="px-gutter-lg py-gutter-md border-b border-outline-variant">
-            <div>
-              <h2 class="font-title text-title-md text-on-surface">Group Chat</h2>
-              <p class="font-body text-body-sm text-on-surface-variant">
-                Messages from group members will appear here.
-              </p>
-            </div>
+            <h2 class="font-title text-title-md text-on-surface">Group Chat</h2>
+            <p id="chat-sub" class="font-body text-body-sm text-on-surface-variant">Talk with the other members of this group.</p>
           </div>
-
-          <div id="chat-messages" class="p-gutter-lg flex flex-col gap-gutter-md min-h-[320px] bg-surface-container-low">
-
-            <div id="chat-empty" class="flex p-gutter-xl text-center flex-col items-center gap-gutter-sm min-h-[320px] justify-center">
+          <div id="chat-messages" class="p-gutter-lg flex flex-col gap-gutter-md min-h-[320px] max-h-[480px] overflow-y-auto bg-surface-container-low">
+            <button type="button" id="chat-older" class="hidden self-center px-3 py-1 rounded-full border border-outline-variant text-primary font-label text-label-md bg-surface-container-lowest">Load older messages</button>
+            <div id="chat-empty" class="flex p-gutter-xl text-center flex-col items-center gap-gutter-sm min-h-[240px] justify-center">
               <div class="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center">
                 <i data-lucide="message-square" class="w-7 h-7"></i>
               </div>
-
               <p class="font-title text-title-md text-on-surface">No messages yet</p>
-
-              <p class="font-body text-body-sm text-on-surface-variant max-w-sm">
-                Group conversations will appear here once you create or join a group.
-              </p>
+              <p class="font-body text-body-sm text-on-surface-variant max-w-sm">Say hello to your group.</p>
             </div>
-
           </div>
-
-          <form onsubmit="handleChatSubmit(event)" class="p-gutter-md border-t border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm">
-
-            <input
-              id="chat-input"
-              type="text"
-              disabled
-              placeholder="Join a group to start chatting..."
-              class="flex-1 px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-low text-on-surface opacity-70 cursor-not-allowed"
-            >
-
-            <button
-              type="submit"
-              disabled
-              class="px-gutter-md py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-1.5 opacity-50 cursor-not-allowed"
-            >
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span>Send</span>
+          <form id="chat-form" class="p-gutter-md border-t border-outline-variant bg-surface-container-lowest flex items-center gap-gutter-sm">
+            <input id="chat-input" type="text" maxlength="2000" autocomplete="off" placeholder="Write a message…" class="flex-1 px-gutter-md py-2.5 rounded-md border border-outline-variant bg-surface-container-low text-on-surface">
+            <button id="chat-send" type="submit" class="px-gutter-md py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-1.5">
+              <i data-lucide="send" class="w-4 h-4"></i><span>Send</span>
             </button>
-
           </form>
-
         </section>
 
+        </div>
       </main>
+
+      <!-- Edit group modal -->
+      <div id="edit-modal" class="hidden fixed inset-0 z-40 bg-black/40 flex items-center justify-center p-gutter-md">
+        <form id="edit-form" novalidate class="bg-surface-container-lowest rounded-xl border border-outline-variant w-full max-w-lg max-h-[90vh] overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">Edit Group</h2>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-md">Name</span><input name="name" type="text" class="px-3 py-2.5 rounded-md border border-outline-variant"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-md">Description</span><textarea name="description" rows="3" class="px-3 py-2.5 rounded-md border border-outline-variant"></textarea></label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Category</span>
+              <select name="category" class="px-3 py-2.5 rounded-md border border-outline-variant">
+                <option value="trips_events">Trips &amp; Events</option><option value="clubs_associations">Clubs &amp; Associations</option><option value="family_friends">Family &amp; Friends</option><option value="workplace">Workplace</option><option value="community_project">Community Project</option>
+              </select></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Frequency</span>
+              <select name="frequency" class="px-3 py-2.5 rounded-md border border-outline-variant">
+                <option value="one_time">One time</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option>
+              </select></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Start date</span><input name="startDate" type="date" class="px-3 py-2.5 rounded-md border border-outline-variant"></label>
+            <label class="flex flex-col gap-1"><span class="font-label text-label-md">Deadline</span><input name="deadline" type="date" class="px-3 py-2.5 rounded-md border border-outline-variant"></label>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label class="inline-flex items-center gap-2"><input name="isPublic" type="checkbox" class="rounded-sm text-primary"><span class="font-body text-body-md">Public group</span></label>
+            <label class="inline-flex items-center gap-2"><input name="chatEnabled" type="checkbox" class="rounded-sm text-primary"><span class="font-body text-body-md">Enable group chat</span></label>
+            <label class="inline-flex items-center gap-2"><input name="remindersEnabled" type="checkbox" class="rounded-sm text-primary"><span class="font-body text-body-md">Send payment reminders</span></label>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-surface-container-low">
+            <p class="font-label text-label-md text-on-surface-variant mb-1">Fixed after creation</p>
+            <dl id="edit-readonly" class="grid grid-cols-2 gap-gutter-sm font-body text-body-sm"></dl>
+          </div>
+          <p id="edit-err" class="hidden font-body text-body-sm" style="color:#93000A"></p>
+          <div class="flex justify-end gap-gutter-sm">
+            <button type="button" id="edit-cancel" class="px-gutter-md py-2.5 rounded-md border border-outline-variant font-label text-label-md">Cancel</button>
+            <button type="submit" class="px-gutter-md py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md">Save changes</button>
+          </div>
+        </form>
+      </div>
+
     </div>
 
     <!-- Mobile Bottom Navigation -->
@@ -472,39 +462,336 @@
 
   </div>
 
+    <script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) {
-        lucide.createIcons();
-      }
-    });
+    const K = window.Kolekt;
+    const GID = new URLSearchParams(location.search).get('id');
+    if (!GID) location.replace('../my-groups/MyGroups.html');
+
+    let group = null, members = [], me = null, isOwner = false;
+    let socket = null, chatReady = false, chatStarted = false, nextBefore = null;
+    const seen = new Set();
+    const $ = (id) => document.getElementById(id);
+    const icons = () => { if (window.lucide) lucide.createIcons(); };
 
     function switchTab(id, btn) {
-      document.querySelectorAll('.gd-panel').forEach(panel => {
-        panel.classList.add('hidden');
+      document.querySelectorAll('.gd-panel').forEach(p => p.classList.add('hidden'));
+      const sel = $('panel-' + id); if (sel) sel.classList.remove('hidden');
+      document.querySelectorAll('.gd-tab').forEach(t => {
+        t.classList.remove('border-primary', 'text-primary');
+        t.classList.add('border-transparent', 'text-on-surface-variant');
+        t.setAttribute('aria-selected', 'false');
       });
-
-      const selectedPanel = document.getElementById('panel-' + id);
-
-      if (selectedPanel) {
-        selectedPanel.classList.remove('hidden');
-      }
-
-      document.querySelectorAll('.gd-tab').forEach(tab => {
-        tab.classList.remove('border-primary', 'text-primary');
-        tab.classList.add('border-transparent', 'text-on-surface-variant');
-        tab.setAttribute('aria-selected', 'false');
-      });
-
       btn.classList.remove('border-transparent', 'text-on-surface-variant');
       btn.classList.add('border-primary', 'text-primary');
       btn.setAttribute('aria-selected', 'true');
+      if (id === 'chat') startChat();
+      icons();
     }
 
-    function handleChatSubmit(event) {
-      event.preventDefault();
+    function showState(title, text, linkText) {
+      const s = $('gd-state'); $('gd-root').classList.add('hidden'); s.classList.remove('hidden');
+      s.innerHTML = '<div class="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center"><i data-lucide="hourglass" class="w-7 h-7"></i></div>' +
+        '<h2 class="font-title text-title-lg text-on-surface">' + K.esc(title) + '</h2>' +
+        '<p class="font-body text-body-md text-on-surface-variant max-w-md">' + K.esc(text) + '</p>' +
+        '<a href="../my-groups/MyGroups.html" class="text-primary font-label text-label-md hover:underline">' + K.esc(linkText || 'Back to My Groups') + '</a>';
+      icons();
     }
+
+    function money(v) { return K.formatMoney(v, group.currency); }
+    function myRow() { return members.find(m => m.user.id === me.id); }
+
+    function memberStatus(m) {
+      if (!m.amountDue) return ['Not assigned', 'text-on-surface-variant'];
+      if (m.amountPaid >= m.amountDue) return ['Paid in full', 'text-success'];
+      if (m.amountPaid > 0) return ['Part paid', 'text-on-warning-container'];
+      return ['Not paid', 'text-on-surface-variant'];
+    }
+
+    function renderHeader() {
+      $('gd-name').textContent = group.name;
+      $('gd-role').textContent = group.role === 'owner' ? 'Owner' : 'Member';
+      $('gd-sub').textContent = (K.LABELS.category[group.category] || group.category) + ' · ' + group.memberCount + (group.plannedMembers ? ' of ' + group.plannedMembers : '') + ' members';
+      $('gd-code').textContent = group.code;
+      document.title = group.name + ' — Kolekt';
+      if (group.imageUrl) {
+        const img = document.createElement('img'); img.src = group.imageUrl; img.alt = ''; img.className = 'w-full h-full object-cover';
+        $('gd-avatar').replaceChildren(img);
+      }
+    }
+
+    function renderOverview() {
+      const target = group.targetAmount, col = group.collectedAmount, out = Math.max(0, target - col);
+      const pct = target ? Math.min(100, Math.round(col / target * 100)) : 0;
+      $('ov-target').textContent = money(target);
+      $('ov-collected').textContent = money(col);
+      $('ov-outstanding').textContent = money(out);
+      $('ov-pct').textContent = pct + '%';
+      $('ov-bar').style.width = pct + '%';
+      const facts = [
+        ['Deadline', K.fmtDate(group.deadline)],
+        ['Starts', K.fmtDate(group.startDate)],
+        ['Frequency', K.LABELS.frequency[group.frequency] || group.frequency],
+        ['Split', K.LABELS.splitMode[group.splitMode] || group.splitMode],
+        ['Per member', group.perMemberAmount != null ? money(group.perMemberAmount) : 'Set by owner'],
+        ['Visibility', group.isPublic ? 'Public' : 'Private'],
+      ];
+      $('ov-facts').innerHTML = facts.map(f => '<div><dt class="font-body text-body-sm text-on-surface-variant">' + K.esc(f[0]) + '</dt><dd class="font-label text-label-lg text-on-surface mt-0.5">' + K.esc(f[1]) + '</dd></div>').join('');
+      $('ov-desc').textContent = group.description || 'No description added.';
+    }
+
+    function renderContribution() {
+      const m = myRow();
+      const due = m ? m.amountDue : 0, paid = m ? m.amountPaid : 0, owe = Math.max(0, due - paid);
+      $('yc-due').textContent = m ? money(due) : '—';
+      $('yc-paid').textContent = m ? money(paid) : '—';
+      $('yc-owe').textContent = m ? money(owe) : '—';
+      const st = m ? memberStatus(m) : ['—', ''];
+      $('yc-status').textContent = st[0];
+      $('yc-status').className = 'font-label text-label-lg ' + st[1];
+      const customUnset = group.splitMode === 'custom' && !due;
+      const pay = $('act-pay'), note = $('act-pay-note'), top = $('gd-pay-top');
+      const canPay = m && !customUnset && owe > 0;
+      note.classList.toggle('hidden', canPay);
+      if (canPay) {
+        pay.href = top.href = '../payment/PaymentCheckout.html?groupId=' + encodeURIComponent(group.id);
+        pay.className = 'w-full py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md text-center';
+        top.classList.remove('hidden');
+      } else {
+        pay.removeAttribute('href'); top.classList.add('hidden');
+        pay.className = 'w-full py-2.5 rounded-md bg-surface-container text-on-surface-variant font-label text-label-md text-center opacity-60 cursor-not-allowed';
+        note.textContent = customUnset ? 'The owner has not set your share yet. You can pay once the custom split is saved.' : 'Nothing outstanding. You are all paid up.';
+      }
+      $('act-edit').classList.toggle('hidden', !isOwner);
+      $('act-leave').classList.toggle('hidden', isOwner);
+    }
+
+    function renderMembers() {
+      $('mem-sub').textContent = members.length + ' approved member' + (members.length === 1 ? '' : 's');
+      $('mem-list').innerHTML = members.map(m => {
+        const st = memberStatus(m);
+        return '<li class="py-gutter-sm flex items-center justify-between gap-gutter-md">' +
+          '<div class="flex items-center gap-gutter-sm min-w-0"><span class="w-10 h-10 rounded-full bg-primary-container text-primary font-label text-label-md inline-flex items-center justify-center shrink-0">' + K.esc(K.initials(m.user.name)) + '</span>' +
+          '<div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">' + K.esc(m.user.name) + (m.user.id === me.id ? ' (you)' : '') + '</p>' +
+          '<p class="font-body text-body-sm text-on-surface-variant">' + (m.role === 'owner' ? 'Owner' : 'Member') + ' · Joined ' + K.esc(K.fmtDate(m.joinedAt)) + '</p></div></div>' +
+          '<div class="text-right shrink-0"><p class="font-label text-label-md text-on-surface tabular-nums">' + K.esc(money(m.amountPaid)) + ' / ' + K.esc(money(m.amountDue)) + '</p><p class="font-body text-body-sm ' + st[1] + '">' + st[0] + '</p></div></li>';
+      }).join('');
+    }
+
+    function renderContribTable() {
+      $('contrib-body').innerHTML = members.length ? members.map(m => {
+        const st = memberStatus(m);
+        return '<tr class="border-b border-outline-variant"><td class="py-3 font-label text-on-surface">' + K.esc(m.user.name) + '</td>' +
+          '<td class="py-3 tabular-nums">' + K.esc(money(m.amountDue)) + '</td><td class="py-3 tabular-nums">' + K.esc(money(m.amountPaid)) + '</td>' +
+          '<td class="py-3 tabular-nums">' + K.esc(money(Math.max(0, m.amountDue - m.amountPaid))) + '</td><td class="py-3 font-label ' + st[1] + '">' + st[0] + '</td></tr>';
+      }).join('') : '<tr><td colspan="5" class="py-gutter-lg text-center text-on-surface-variant">No members yet.</td></tr>';
+    }
+
+    async function loadTx() {
+      try {
+        const d = await K.api('/transactions?groupId=' + encodeURIComponent(group.id) + '&limit=50');
+        $('tx-body').innerHTML = d.transactions.length ? d.transactions.map(t =>
+          '<tr class="border-b border-outline-variant"><td class="py-3 font-mono text-mono-md">' + K.esc(t.reference) + '</td><td class="py-3 tabular-nums">' + K.esc(K.formatMoney(t.amount, t.currency)) + '</td>' +
+          '<td class="py-3">' + K.esc(K.LABELS.method[t.method] || t.method) + '</td><td class="py-3">' + K.esc(K.fmtDate(t.paidAt || t.createdAt)) + '</td><td class="py-3 font-label">' + K.esc(K.LABELS.status[t.status] || t.status) + '</td></tr>'
+        ).join('') : '<tr><td colspan="5" class="py-gutter-lg text-center text-on-surface-variant">You have not made a payment to this group yet.</td></tr>';
+      } catch (e) { $('tx-body').innerHTML = '<tr><td colspan="5" class="py-gutter-lg text-center text-on-surface-variant">' + K.esc(e.message || 'Could not load payments.') + '</td></tr>'; }
+    }
+
+    async function loadRequests() {
+      if (!isOwner) return;
+      try {
+        const d = await K.api('/groups/' + group.id + '/join-requests');
+        $('req-card').classList.toggle('hidden', !d.requests.length);
+        const b = $('gd-req-badge'); b.textContent = d.requests.length; b.classList.toggle('hidden', !d.requests.length);
+        $('req-list').innerHTML = d.requests.map(r =>
+          '<li class="py-gutter-sm flex items-center justify-between gap-gutter-md flex-wrap"><div class="flex items-center gap-gutter-sm"><span class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container font-label text-label-md inline-flex items-center justify-center">' + K.esc(K.initials(r.user.name)) + '</span>' +
+          '<div><p class="font-label text-label-lg text-on-surface">' + K.esc(r.user.name) + '</p><p class="font-body text-body-sm text-on-surface-variant">' + K.esc(r.user.email) + ' · ' + K.esc(K.timeAgo(r.requestedAt)) + '</p></div></div>' +
+          '<div class="flex gap-gutter-sm"><button data-act="approved" data-id="' + K.esc(r.id) + '" class="req-btn px-3 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Approve</button>' +
+          '<button data-act="rejected" data-id="' + K.esc(r.id) + '" class="req-btn px-3 py-2 rounded-md border border-outline-variant font-label text-label-md">Reject</button></div></li>').join('');
+      } catch (e) { /* not fatal */ }
+    }
+    $('req-list').addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('.req-btn'); if (!btn) return;
+      btn.disabled = true;
+      try {
+        await K.api('/groups/' + group.id + '/members/' + btn.dataset.id, { method: 'PATCH', body: { status: btn.dataset.act } });
+        K.toast(btn.dataset.act === 'approved' ? 'Member approved' : 'Request rejected', 'success');
+        await refresh();
+      } catch (e) {
+        K.toast(e.code === 'GROUP_FULL' ? 'This group already has all its planned members.' : (e.message || 'Something went wrong'), 'error');
+        btn.disabled = false;
+      }
+    });
+
+    /* ----- custom split ----- */
+    function renderSplit() {
+      const show = isOwner && group.splitMode === 'custom';
+      $('split-card').classList.toggle('hidden', !show);
+      if (!show) return;
+      $('split-target').textContent = money(group.targetAmount);
+      $('split-rows').innerHTML = members.map(m =>
+        '<label class="flex items-center justify-between gap-gutter-md"><span class="font-label text-label-md text-on-surface">' + K.esc(m.user.name) + '</span>' +
+        '<input type="number" min="0" step="0.01" data-user="' + K.esc(m.user.id) + '" value="' + (m.amountDue ? (m.amountDue / 100) : '') + '" placeholder="0.00" class="split-in w-40 px-3 py-2 rounded-md border border-outline-variant text-right tabular-nums"></label>').join('');
+      updateSplitTotal();
+    }
+    function updateSplitTotal() {
+      let sum = 0; document.querySelectorAll('.split-in').forEach(i => { sum += K.toMinor(i.value || 0); });
+      $('split-total').textContent = money(sum);
+      const diff = group.targetAmount - sum, d = $('split-diff');
+      d.textContent = diff === 0 ? 'Matches the target' : (diff > 0 ? money(diff) + ' left to assign' : money(-diff) + ' over the target');
+      d.style.color = diff === 0 ? '#005142' : '#93000A';
+    }
+    $('split-rows').addEventListener('input', updateSplitTotal);
+    $('split-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const err = $('split-err'); err.classList.add('hidden');
+      const memberAmounts = [...document.querySelectorAll('.split-in')].map(i => ({ userId: i.dataset.user, amount: K.toMinor(i.value || 0) }));
+      const btn = ev.target.querySelector('button[type=submit]'); K.setBusy(btn, true, 'Saving…');
+      try {
+        await K.api('/groups/' + group.id + '/split', { method: 'PUT', body: { memberAmounts } });
+        K.toast('Split saved', 'success'); await refresh();
+      } catch (e) {
+        err.textContent = (e.fields && e.fields.memberAmounts) || e.message || 'Could not save split.'; err.classList.remove('hidden');
+      } finally { K.setBusy(btn, false); }
+    });
+
+    /* ----- edit / leave / copy ----- */
+    $('gd-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(group.code); K.toast('Group code copied', 'success'); }
+      catch (e) { K.toast('Code: ' + group.code); }
+    });
+    $('act-edit').addEventListener('click', () => {
+      const f = $('edit-form'); $('edit-err').classList.add('hidden'); K.clearFieldErrors(f);
+      ['name', 'description', 'category', 'frequency', 'startDate', 'deadline'].forEach(k => { f.elements[k].value = group[k] || ''; });
+      ['isPublic', 'chatEnabled', 'remindersEnabled'].forEach(k => { f.elements[k].checked = !!group[k]; });
+      const ro = [['Currency', group.currency], ['Target', money(group.targetAmount)], ['Split mode', K.LABELS.splitMode[group.splitMode]], ['Planned members', group.plannedMembers || '—']];
+      $('edit-readonly').innerHTML = ro.map(r => '<dt class="text-on-surface-variant">' + K.esc(r[0]) + '</dt><dd class="text-on-surface font-label">' + K.esc(r[1]) + '</dd>').join('');
+      $('edit-modal').classList.remove('hidden');
+    });
+    $('edit-cancel').addEventListener('click', () => $('edit-modal').classList.add('hidden'));
+    $('edit-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const f = ev.target, err = $('edit-err'); err.classList.add('hidden'); K.clearFieldErrors(f);
+      const body = {
+        name: f.elements.name.value.trim(), description: f.elements.description.value.trim(),
+        category: f.elements.category.value, frequency: f.elements.frequency.value,
+        startDate: f.elements.startDate.value || null, deadline: f.elements.deadline.value,
+        isPublic: f.elements.isPublic.checked, chatEnabled: f.elements.chatEnabled.checked, remindersEnabled: f.elements.remindersEnabled.checked,
+      };
+      const btn = f.querySelector('button[type=submit]'); K.setBusy(btn, true, 'Saving…');
+      try {
+        await K.api('/groups/' + group.id, { method: 'PATCH', body });
+        $('edit-modal').classList.add('hidden'); K.toast('Group updated', 'success'); await refresh();
+        applyChatEnabled();
+      } catch (e) {
+        if (e.fields) K.showFieldErrors(f, e.fields); else { err.textContent = e.message || 'Could not save changes.'; err.classList.remove('hidden'); }
+      } finally { K.setBusy(btn, false); }
+    });
+    $('act-leave').addEventListener('click', async () => {
+      if (!confirm('Leave "' + group.name + '"? You will need approval to join again.')) return;
+      try { await K.api('/groups/' + group.id + '/members/me', { method: 'DELETE' }); location.href = '../my-groups/MyGroups.html'; }
+      catch (e) { K.toast(e.message || 'Could not leave the group.', 'error'); }
+    });
+
+    /* ----- chat ----- */
+    function applyChatEnabled() {
+      if (!group) return;
+      const off = !group.chatEnabled;
+      $('chat-input').disabled = off; $('chat-send').disabled = off;
+      $('chat-input').placeholder = off ? 'Chat is turned off for this group' : 'Write a message…';
+      $('chat-sub').textContent = off ? 'The owner has turned chat off for this group.' : 'Talk with the other members of this group.';
+      $('chat-send').style.opacity = off ? '.5' : '';
+    }
+    function bubble(msg) {
+      const mine = msg.user.id === me.id;
+      const row = document.createElement('div'); row.dataset.mid = msg.id;
+      row.className = 'flex flex-col gap-0.5 max-w-[80%] ' + (mine ? 'self-end items-end' : 'self-start items-start');
+      const who = document.createElement('span'); who.className = 'font-label text-label-sm text-on-surface-variant';
+      who.textContent = (mine ? 'You' : msg.user.name) + ' · ' + K.timeAgo(msg.createdAt);
+      const body = document.createElement('div');
+      body.className = 'px-3 py-2 rounded-lg font-body text-body-md break-words whitespace-pre-wrap ' + (mine ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest border border-outline-variant text-on-surface');
+      body.textContent = msg.text;
+      row.append(who, body); return row;
+    }
+    function addMessage(msg, prepend) {
+      if (seen.has(msg.id)) return false; seen.add(msg.id);
+      const box = $('chat-messages'); $('chat-empty').classList.add('hidden');
+      const el = bubble(msg);
+      if (prepend) box.insertBefore(el, $('chat-older').nextSibling); else box.appendChild(el);
+      return true;
+    }
+    function scrollDown() { const b = $('chat-messages'); b.scrollTop = b.scrollHeight; }
+    function chatError(e) {
+      if (e.code === 'CHAT_DISABLED') { group.chatEnabled = false; applyChatEnabled(); return; }
+      K.toast(e.code === 'RATE_LIMITED' ? 'You are sending messages too fast. Wait a few seconds.' : (e.message || 'Chat error'), 'error');
+    }
+    async function startChat() {
+      if (chatStarted || !group) return; chatStarted = true; applyChatEnabled();
+      if (!group.chatEnabled) return;
+      try {
+        const d = await K.api('/groups/' + group.id + '/messages?limit=30');
+        d.messages.forEach(m => addMessage(m)); nextBefore = d.nextBefore;
+        $('chat-older').classList.toggle('hidden', !nextBefore); scrollDown();
+      } catch (e) { chatError(e); return; }
+      try {
+        socket = await K.connectSocket();
+        socket.on('message:new', ({ message }) => { if (message.groupId && message.groupId !== group.id) return; if (addMessage(message)) scrollDown(); });
+        socket.emit('group:join', { groupId: group.id }, (res) => { if (res && res.ok) chatReady = true; else if (res) chatError(res.error || {}); });
+      } catch (e) { /* REST fallback is used when socket is down */ }
+    }
+    $('chat-older').addEventListener('click', async () => {
+      if (!nextBefore) return;
+      const box = $('chat-messages'), prevH = box.scrollHeight;
+      try {
+        const d = await K.api('/groups/' + group.id + '/messages?limit=30&before=' + encodeURIComponent(nextBefore));
+        d.messages.slice().reverse().forEach(m => addMessage(m, true));
+        nextBefore = d.nextBefore; $('chat-older').classList.toggle('hidden', !nextBefore);
+        box.scrollTop = box.scrollHeight - prevH;
+      } catch (e) { chatError(e); }
+    });
+    $('chat-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const input = $('chat-input'), text = input.value.trim();
+      if (!text || input.disabled) return;
+      input.value = '';
+      const done = (msg) => { if (addMessage(msg)) scrollDown(); };
+      if (socket && chatReady && socket.connected !== false) {
+        socket.emit('message:send', { groupId: group.id, text }, (res) => {
+          if (res && res.ok) { if (res.message) done(res.message); } else { input.value = text; chatError((res && res.error) || {}); }
+        });
+      } else {
+        try { const d = await K.api('/groups/' + group.id + '/messages', { method: 'POST', body: { text } }); done(d.message); }
+        catch (e) { input.value = text; chatError(e); }
+      }
+    });
+    window.addEventListener('pagehide', () => { if (socket && group) { socket.emit('group:leave', { groupId: group.id }); socket.disconnect(); } });
+
+    /* ----- load ----- */
+    async function refresh() {
+      members = (await K.api('/groups/' + GID + '/members')).members;
+      group = (await K.api('/groups/' + GID)).group;
+      isOwner = group.role === 'owner';
+      renderHeader(); renderOverview(); renderContribution(); renderMembers(); renderContribTable(); renderSplit();
+      await Promise.all([loadRequests(), loadTx()]);
+      icons();
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      icons();
+      if (!GID) return;
+      try {
+        me = await K.requireAuth();
+        group = (await K.api('/groups/' + GID)).group;
+        $('gd-state').classList.add('hidden'); $('gd-root').classList.remove('hidden');
+        await refresh();
+        applyChatEnabled();
+      } catch (e) {
+        if (e && e.code === 'FORBIDDEN') showState('Waiting for owner approval', 'You are not an approved member of this group yet. Once the owner approves your request, the group will open here.');
+        else if (e && e.code === 'NOT_FOUND') showState('Group not found', 'This group does not exist or the link is wrong.');
+        else showState('Could not load group', (e && e.message) || 'Please try again.', 'Back to My Groups');
+      }
+    });
   </script>
-
 </body>
 </html>

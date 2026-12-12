@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolekt — Collect together. Stay accountable.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-indigo': '#635BDB',
+        'fresh-teal': '#16B89A',
+        'warm-amber': '#FFB547',
+        'coral-pink': '#FF718B',
+        'soft-lavender': '#F5F5FC',
+        'midnight-navy': '#24243B',
+        'muted-text': '#77778D',
+        'border-subtle': '#E7E7F0',
+        'primary': '#635BDB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#544BCB',
+        'primary-container': '#E3DFFF',
+        'on-primary-container': '#23099D',
+        'success': '#16B89A',
+        'on-success': '#002019',
+        'success-container': '#E6FAF5',
+        'on-success-container': '#005142',
+        'warning': '#FFB547',
+        'on-warning': '#291800',
+        'warning-container': '#FFF4E0',
+        'on-warning-container': '#633F00',
+        'accent': '#FF718B',
+        'on-accent': '#24243B',
+        'accent-container': '#FFE8ED',
+        'on-accent-container': '#93000A',
+        'error': '#DE3730',
+        'on-error': '#070707',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'surface': '#F5F5FC',
+        'on-surface': '#24243B',
+        'on-surface-variant': '#6B6B80',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F9F9FD',
+        'surface-container': '#EFEFF9',
+        'surface-container-high': '#E7E7F0',
+        'outline': '#77778D',
+        'outline-variant': '#E7E7F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Public Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="LandingPage.html" class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">Kolekt</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Public navigation">
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">How It Works</a>
+          <a href="#features" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Features</a>
+          <a href="#trust" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Security</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../auth/Auth.html" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-md text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Log in</span>
+          </a>
+          <a href="../auth/Auth.html?mode=signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="py-gutter-xl lg:py-section px-gutter-md sm:px-gutter-lg">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+              <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Collect together. Stay accountable.</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Bring people together. Make contributions easier.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Create shared group collections for trips, events, club dues, or family goals. Invite members with a unique group code, track every payment transparently, and keep everyone aligned in one place.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+              <a href="../auth/Auth.html?mode=signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Get Started</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+              <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore How It Works</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm text-body-sm text-on-surface-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-on-success-container" aria-hidden="true"></i>
+                <span>Multi-currency (₦, $, £, €)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-on-success-container" aria-hidden="true"></i>
+                <span>Instant group codes</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-on-success-container" aria-hidden="true"></i>
+                <span>Built-in group chat</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Product Preview Card -->
+          <div class="lg:col-span-6">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbXlGjz7W75gcs1I-1wNh-Rbreg-gb7Lpwo1fGl5wpCN6qFiiDz4_F3_AvDWagbVV0ULAC28q9MQEph0SyH8OZZRzf5RKQHBE6b-xXB-jHQ7HQsXVapRadrwDO6rb4a9O3WHYqIG77o0UETr1FgMfjnlmeQG4aUOMoyz7d0PFaiwsNisaWoOAlp67iaV9vZgyRK6BEQxSYSZtHJ6RXBLpzG0mD0Na7MDu41SFkJHpzK382qBcFzRxqQ1Y" alt="Lagos Tech Summit Trip" class="w-12 h-12 rounded-md object-cover">
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lagos Tech Summit Trip</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Code: <span class="font-mono text-on-surface">KLT-4920</span> • 12 members</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                  Active
+                </span>
+              </div>
+
+              <div class="rounded-lg p-gutter-md text-on-primary flex flex-col gap-gutter-sm" style="background: linear-gradient(135deg, #635BDB 0%, #544BCB 100%);">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/90">Total Collected</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">80% of target</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">₦360,000</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary tabular-nums">Target: ₦450,000</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-on-primary/20 overflow-hidden">
+                  <div class="h-full rounded-full bg-success" style="width: 80%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDa_jLDoKHgAOmy82LuOzaze-fbSFjLOrN-KINr4NN35_47VUzJxJRPC4ceHBsoXf5FaoCTOfpxvt_OvIBe1SxQugUmm5GQoril7BdFxW5vfxTFiDmVJ8-Gu5FGUufip-OdjMwAvN8XwR8VLZWjAwDpbDmrev3V2kwz1MfT9a7sAoaR4S2WukxrEDuUgUKdNDjU2XE5kZsPA5-JqtpYL2TVOA5EbaAbD7ZOt7mzxRCW7R_7QIevsA" alt="Adaeze Okafor" class="w-9 h-9 rounded-full object-cover">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Adaeze Okafor</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Paid Dec 08 • Bank Transfer</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-label text-label-lg text-on-surface tabular-nums">₦37,500</p>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Paid</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-md bg-surface-container-low">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDil20HSxtptG7kdlr7f8dQayVqU0E84fEiynPRF1gDj05hIKox34w0QEmAN-snP_N09kQYzMIZN-NcxWk4xm6WY-ExqA9zyoF1bgwaMqsB69DaATo31M6H-Hr8D7ww8OLcffjd5Lf42o0y1JgrAujwJ5AhLis29rsjWjBe8nKAduc9BsIlWFGbiGkEZeBF9pNCJqtXSQlm-TCQ3cYYAsdg_42c3-fiuw55H2pvmHo4g7uUKDeo" alt="Tunde Adeyemi" class="w-9 h-9 rounded-full object-cover">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Tunde Adeyemi</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Due Dec 15 • Reminder sent</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-label text-label-lg text-on-surface tabular-nums">₦37,500</p>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Pending</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="py-section px-gutter-md sm:px-gutter-lg bg-surface-container-lowest border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-md sm:text-headline-lg text-on-surface mb-gutter-sm">How Kolekt works</h2>
+            <p class="font-body text-body-lg text-on-surface-variant">From setting a shared goal to celebrating completion in four simple steps.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-primary-container text-on-primary-container">
+                <i data-lucide="folder-plus" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="font-title text-title-lg text-on-surface">1. Create a group</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Set your collection name, target amount, currency, and deadline in under two minutes.</p>
+            </article>
+
+            <article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-primary-container text-on-primary-container">
+                <i data-lucide="key-round" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="font-title text-title-lg text-on-surface">2. Invite with a code</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Share your unique Kolekt group code so members can preview and join safely.</p>
+            </article>
+
+            <article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-success-container text-on-success-container">
+                <i data-lucide="sliders-horizontal" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="font-title text-title-lg text-on-surface">3. Set contributions</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Split the target equally among members or assign custom amounts per person.</p>
+            </article>
+
+            <article class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-warning-container text-on-warning-container">
+                <i data-lucide="bar-chart-3" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <h3 class="font-title text-title-lg text-on-surface">4. Track together</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Monitor real-time progress, send automated nudges, and coordinate in group chat.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="py-section px-gutter-md sm:px-gutter-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-md sm:text-headline-lg text-on-surface mb-gutter-sm">Built for accountability at every scale</h2>
+            <p class="font-body text-body-lg text-on-surface-variant">Whether it is a Friday office lunch or a 50-person alumni association project, everyone sees what matters.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <i data-lucide="users" class="w-6 h-6 text-primary" aria-hidden="true"></i>
+              <h3 class="font-title text-title-lg text-on-surface">Easy group collections</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Organize multiple active collections with clear targets, deadlines, and member rosters.</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <i data-lucide="divide" class="w-6 h-6 text-primary" aria-hidden="true"></i>
+              <h3 class="font-title text-title-lg text-on-surface">Equal &amp; custom splits</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Auto-divide targets evenly or tailor individual contribution amounts for each member.</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <i data-lucide="eye" class="w-6 h-6 text-on-success-container" aria-hidden="true"></i>
+              <h3 class="font-title text-title-lg text-on-surface">Transparent tracking</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Instant paid, pending, and overdue status indicators with downloadable receipts.</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <i data-lucide="message-square" class="w-6 h-6 text-primary" aria-hidden="true"></i>
+              <h3 class="font-title text-title-lg text-on-surface">Group communication</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Every group includes a dedicated chat room with automatic payment milestone updates.</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <i data-lucide="bell-ring" class="w-6 h-6 text-on-warning-container" aria-hidden="true"></i>
+              <h3 class="font-title text-title-lg text-on-surface">Automated reminders</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Gentle, scheduled notifications before deadlines so organizers never have to chase.</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <i data-lucide="globe" class="w-6 h-6 text-primary" aria-hidden="true"></i>
+              <h3 class="font-title text-title-lg text-on-surface">Multiple currency support</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Collect in Nigerian Naira (₦) by default, or switch seamlessly to USD, GBP, EUR, GHS, or KES.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security & Final CTA -->
+      <section id="trust" class="py-section px-gutter-md sm:px-gutter-lg">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-success-container text-on-success-container">
+                <i data-lucide="shield-check" class="w-6 h-6" aria-hidden="true"></i>
+              </span>
+              <h2 class="font-headline text-headline-md text-on-surface">Security &amp; trust by design</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Every contribution generates an auditable transaction reference. Creators control contribution visibility, and members only join via verified group codes.</p>
+            </div>
+            <div class="flex items-center gap-gutter-md text-body-sm text-on-surface-variant pt-gutter-md border-t border-outline-variant">
+              <i data-lucide="lock" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span>Role-based group controls &amp; receipt history</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-xl p-gutter-xl text-on-primary flex flex-col justify-between gap-gutter-lg" style="background: linear-gradient(135deg, #635BDB 0%, #544BCB 100%);">
+            <div class="flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-md sm:text-headline-lg text-balance">Ready to start your next group collection?</h2>
+              <p class="font-body text-body-lg text-on-primary/90 max-w-prose">Launch a group in seconds, share your code, and keep every member accountable from day one.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="../auth/Auth.html?mode=signup" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+                <span>Create Free Account</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+              <a href="../dashboard/Dashboard.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md border border-on-primary/40 text-on-primary hover:bg-on-primary/10 font-label text-label-lg transition-colors duration-state-change">
+                <span>Preview Dashboard</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-xl px-gutter-md sm:px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <div>
+            <p class="font-headline text-title-md text-on-surface">Kolekt</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Collect together. Stay accountable.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-body text-body-sm text-on-surface-variant">
+          <a href="#how-it-works" class="hover:text-on-surface">How It Works</a>
+          <a href="#features" class="hover:text-on-surface">Features</a>
+          <a href="../auth/Auth.html" class="hover:text-on-surface">Login</a>
+          <a href="#trust" class="hover:text-on-surface">Privacy Policy</a>
+          <a href="#trust" class="hover:text-on-surface">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

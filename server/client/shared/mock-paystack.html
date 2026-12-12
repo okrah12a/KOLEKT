@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paystack checkout (demo)</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#F5F5FC;display:flex;min-height:100vh;align-items:center;justify-content:center}.c{background:#fff;border:1px solid #E7E7F0;border-radius:20px;padding:28px;width:min(92vw,380px);text-align:center;box-shadow:0 8px 30px rgba(36,36,59,.08)}h1{font-size:18px;margin:0 0 4px;color:#24243B}p{color:#77778D;margin:4px 0}.amt{font-size:30px;font-weight:800;color:#24243B;margin:14px 0}button{width:100%;padding:12px;border:0;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px}.pay{background:#0BA4DB;color:#fff}.x{background:#EFEFF9;color:#24243B}.tag{display:inline-block;background:#FFF4E0;color:#633F00;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700}</style></head><body><div class="c">
+<span class="tag">DEMO: simulated Paystack page</span><h1 id="g" style="margin-top:14px"></h1><p>You are paying</p><div class="amt" id="a"></div>
+<button class="pay" id="pay">Pay now</button><button class="x" id="cancel">Cancel</button></div>
+<script>
+var q=new URLSearchParams(location.search),ref=q.get('reference');
+document.getElementById('g').textContent=q.get('group')||'';document.getElementById('a').textContent=q.get('amount')||'';
+function back(){location.href=(q.get('back')||'../payment/PaymentCheckout.html')+'?reference='+encodeURIComponent(ref);}
+document.getElementById('pay').onclick=function(){try{var d=JSON.parse(localStorage.getItem('kolekt_mock_db'));d.transactions.forEach(function(t){if(t.reference===ref)t.willResolve=true;});localStorage.setItem('kolekt_mock_db',JSON.stringify(d));}catch(e){}back();};
+document.getElementById('cancel').onclick=function(){back();};
+</script></body></html>

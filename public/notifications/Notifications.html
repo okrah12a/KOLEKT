@@ -120,6 +120,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script src="https://unpkg.com/lucide@latest"></script>
+<script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
 </head>
 
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -286,124 +288,66 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) {
-        lucide.createIcons();
-      }
+
+    function addBellBadges() {
+      document.querySelectorAll('a[href$="notifications/Notifications.html"], a[href="Notifications.html"]').forEach(a => {
+        if (a.querySelector('[data-unread-badge]')) return;
+        a.classList.add('relative');
+        const b = document.createElement('span');
+        b.setAttribute('data-unread-badge', '');
+        b.className = 'hidden ml-auto min-w-[20px] px-1.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm text-center';
+        if (a.closest('header')) b.className = 'hidden absolute -top-1 -right-1 min-w-[18px] px-1 rounded-full bg-accent text-on-accent font-label text-label-sm text-center';
+        a.appendChild(b);
+      });
+    }
+
+    const K = Kolekt;
+    const ICONS = { join_request: 'user-plus', join_approved: 'user-check', join_rejected: 'user-x', payment_success: 'check-circle-2', payment_failed: 'alert-circle' };
+    let notifications = [];
+    function setMarkAll(enabled) {
+      const b = document.getElementById('mark-all-button');
+      b.disabled = !enabled;
+      b.classList.toggle('opacity-50', !enabled);
+      b.classList.toggle('cursor-not-allowed', !enabled);
+    }
+    function render() {
+      const list = document.getElementById('notif-list'), empty = document.getElementById('notif-empty');
+      if (!notifications.length) { list.classList.add('hidden'); empty.classList.remove('hidden'); setMarkAll(false); return; }
+      empty.classList.add('hidden'); list.classList.remove('hidden');
+      list.innerHTML = notifications.map(n => {
+        const link = n.groupId ? `../group-details/GroupDetails.html?id=${encodeURIComponent(n.groupId)}` : null;
+        const body = `<div class="flex items-start gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface-variant shrink-0"><i data-lucide="${ICONS[n.type] || 'bell'}" class="w-5 h-5"></i></span>
+          <div><p class="font-label text-label-lg text-on-surface">${K.esc(n.title)}</p>
+            <p class="font-body text-body-md text-on-surface-variant">${K.esc(n.body)}</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">${K.timeAgo(n.createdAt)}${link ? ' · <a class="text-primary hover:underline" href="' + link + '">View group</a>' : ''}</p></div></div>`;
+        const tail = n.read ? '<span class="font-body text-body-sm text-on-surface-variant shrink-0">Read</span>'
+          : `<button type="button" data-id="${K.esc(n.id)}" class="unread-dot px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">Unread</button>`;
+        return `<div class="notif-item p-gutter-md sm:p-gutter-lg flex items-start justify-between gap-gutter-md ${n.read ? '' : 'bg-primary-container/20'}">${body}${tail}</div>`;
+      }).join('');
+      list.querySelectorAll('.unread-dot').forEach(btn => btn.addEventListener('click', () => markRead(btn.dataset.id)));
+      setMarkAll(notifications.some(n => !n.read));
+      lucide.createIcons();
+    }
+    async function load() {
+      const d = await K.api('/notifications?limit=50');
+      notifications = d.notifications; render();
+      K.refreshBadge();
+    }
+    async function markRead(id) {
+      try { await K.api('/notifications/' + encodeURIComponent(id) + '/read', { method: 'PATCH' }); const n = notifications.find(x => x.id === id); if (n) n.read = true; render(); K.refreshBadge(); }
+      catch (e) { K.toast(e.message || 'Could not mark as read', 'error'); }
+    }
+    async function markAllRead() {
+      try { await K.api('/notifications/read-all', { method: 'POST' }); notifications.forEach(n => n.read = true); render(); K.refreshBadge(); }
+      catch (e) { K.toast(e.message || 'Could not mark all as read', 'error'); }
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      addBellBadges();
+      await K.requireAuth();
+      try { await load(); } catch (e) { K.toast(e.message || 'Could not load notifications', 'error'); }
     });
-
-    /*
-      Notification data will be supplied by the backend.
-      This page starts with an empty notification list.
-    */
-
-    function renderNotifications(notifications) {
-      const list = document.getElementById('notif-list');
-      const empty = document.getElementById('notif-empty');
-      const markAllButton = document.getElementById('mark-all-button');
-
-      list.innerHTML = '';
-
-      if (!Array.isArray(notifications) || notifications.length === 0) {
-        list.classList.add('hidden');
-        empty.classList.remove('hidden');
-        markAllButton.disabled = true;
-        markAllButton.classList.add('opacity-50', 'cursor-not-allowed');
-        return;
-      }
-
-      empty.classList.add('hidden');
-      list.classList.remove('hidden');
-
-      notifications.forEach(notification => {
-        const item = document.createElement('div');
-
-        item.className = 'notif-item p-gutter-md sm:p-gutter-lg flex items-start justify-between gap-gutter-md';
-
-        if (!notification.read) {
-          item.classList.add('bg-primary-container/20');
-        }
-
-        const content = document.createElement('div');
-        content.className = 'flex items-start gap-gutter-sm';
-
-        const iconWrapper = document.createElement('span');
-        iconWrapper.className = 'inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface-variant shrink-0';
-
-        const icon = document.createElement('i');
-        icon.setAttribute('data-lucide', notification.icon || 'bell');
-        icon.className = 'w-5 h-5';
-
-        iconWrapper.appendChild(icon);
-
-        const textWrapper = document.createElement('div');
-
-        const title = document.createElement('p');
-        title.className = 'font-label text-label-lg text-on-surface';
-        title.textContent = notification.title || '';
-
-        const description = document.createElement('p');
-        description.className = 'font-body text-body-md text-on-surface-variant';
-        description.textContent = notification.description || '';
-
-        textWrapper.append(title, description);
-        content.append(iconWrapper, textWrapper);
-
-        item.appendChild(content);
-
-        if (!notification.read) {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'unread-dot px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0';
-          button.textContent = 'Unread';
-          button.addEventListener('click', () => markRead(button));
-          item.appendChild(button);
-        } else {
-          const readLabel = document.createElement('span');
-          readLabel.className = 'font-body text-body-sm text-on-surface-variant shrink-0';
-          readLabel.textContent = 'Read';
-          item.appendChild(readLabel);
-        }
-
-        list.appendChild(item);
-      });
-
-      const hasUnread = list.querySelectorAll('.unread-dot').length > 0;
-      markAllButton.disabled = !hasUnread;
-      markAllButton.classList.toggle('opacity-50', !hasUnread);
-      markAllButton.classList.toggle('cursor-not-allowed', !hasUnread);
-
-      if (window.lucide) {
-        lucide.createIcons();
-      }
-    }
-
-    function markRead(button) {
-      const item = button.closest('.notif-item');
-
-      if (!item) return;
-
-      item.classList.remove('bg-primary-container/20');
-
-      const readLabel = document.createElement('span');
-      readLabel.className = 'font-body text-body-sm text-on-surface-variant shrink-0';
-      readLabel.textContent = 'Read';
-
-      button.replaceWith(readLabel);
-
-      const remaining = document.querySelectorAll('.unread-dot').length;
-      const markAllButton = document.getElementById('mark-all-button');
-
-      markAllButton.disabled = remaining === 0;
-      markAllButton.classList.toggle('opacity-50', remaining === 0);
-      markAllButton.classList.toggle('cursor-not-allowed', remaining === 0);
-    }
-
-    function markAllRead() {
-      document.querySelectorAll('.unread-dot').forEach(button => {
-        markRead(button);
-      });
-    }
   </script>
 
 </body>

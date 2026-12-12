@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Group — Kolekt</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'electric-indigo': '#635BDB',
+            'fresh-teal': '#16B89A',
+            'warm-amber': '#FFB547',
+            'coral-pink': '#FF718B',
+            'soft-lavender': '#F5F5FC',
+            'midnight-navy': '#24243B',
+            'muted-text': '#77778D',
+            'border-subtle': '#E7E7F0',
+            'primary': '#635BDB',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#544BCB',
+            'primary-container': '#E3DFFF',
+            'on-primary-container': '#23099D',
+            'success': '#16B89A',
+            'on-success': '#002019',
+            'success-container': '#E6FAF5',
+            'on-success-container': '#005142',
+            'warning': '#FFB547',
+            'on-warning': '#291800',
+            'warning-container': '#FFF4E0',
+            'on-warning-container': '#633F00',
+            'accent': '#FF718B',
+            'on-accent': '#24243B',
+            'accent-container': '#FFE8ED',
+            'on-accent-container': '#93000A',
+            'error': '#DE3730',
+            'on-error': '#070707',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#93000A',
+            'surface': '#F5F5FC',
+            'on-surface': '#24243B',
+            'on-surface-variant': '#6B6B80',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F9F9FD',
+            'surface-container': '#EFEFF9',
+            'surface-container-high': '#E7E7F0',
+            'outline': '#77778D',
+            'outline-variant': '#E7E7F0',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:w-[260px] lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex-col justify-between p-gutter-md">
+
+      <div class="flex flex-col gap-gutter-lg">
+
+        <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-2 py-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">Kolekt</span>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Main navigation">
+
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="../my-groups/MyGroups.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            <span>My Groups</span>
+          </a>
+
+          <a href="../create-group/CreateGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Create Group</span>
+          </a>
+
+          <a href="../join-group/JoinGroup.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg">
+            <i data-lucide="key-round" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Join Group</span>
+          </a>
+
+          <a href="../transactions/Transactions.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Transactions</span>
+          </a>
+
+          <a href="../notifications/Notifications.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Notifications</span>
+          </a>
+
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-5 h-5" aria-hidden="true"></i>
+            <span>Profile &amp; Settings</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <a href="../landing/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+        <i data-lucide="log-out" class="w-5 h-5" aria-hidden="true"></i>
+        <span>Back to Home</span>
+      </a>
+
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+
+      <!-- Header -->
+      <header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../landing/index.html" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+            <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+
+          <span class="font-headline text-title-lg text-on-surface">Join Group</span>
+        </div>
+
+        <a href="../landing/index.html" class="text-primary hover:text-primary-hover font-label text-label-lg">
+          Back to Home
+        </a>
+
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-2xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Join Group Form -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">
+              Enter a group code
+            </h1>
+
+            <p class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+              Ask the group organizer for their Kolekt code to request to join. The owner needs to approve you.
+            </p>
+          </div>
+
+          <form id="join-form" class="flex flex-col sm:flex-row gap-gutter-sm" novalidate>
+
+            <input
+              id="join-code-input"
+              type="text"
+              placeholder="Enter group code"
+              autocomplete="off"
+              maxlength="30"
+              required
+              class="flex-1 px-gutter-md py-3 rounded-md border border-outline-variant bg-surface-container-lowest font-mono text-title-md text-on-surface uppercase tracking-wider focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            >
+
+            <button
+              type="submit"
+              class="px-gutter-lg py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0 transition-colors"
+            >
+              Request to Join
+            </button>
+
+          </form>
+
+          <!-- Lookup Message -->
+          <div
+            id="join-message"
+            class="hidden p-gutter-md rounded-lg bg-warning-container text-on-warning-container flex items-start gap-gutter-sm"
+            role="status"
+          >
+            <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+
+            <div>
+              <p id="join-msg-title" class="font-label text-label-lg"></p>
+              <p id="join-msg-body" class="font-body text-body-sm mt-gutter-xs"></p>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Empty Group Preview -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+
+          <div class="p-gutter-lg sm:p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+
+            <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container text-primary">
+              <i data-lucide="users-round" class="w-8 h-8" aria-hidden="true"></i>
+            </span>
+
+            <div class="max-w-md">
+              <h2 id="jp-title" class="font-headline text-headline-sm text-on-surface">
+                Group details will appear here
+              </h2>
+
+              <p id="jp-desc" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">
+                Enter a valid group code to view its details before joining. You'll be able to review the group information before deciding to join.
+              </p>
+            </div>
+
+            <div id="jp-stats" class="hidden w-full max-w-md grid grid-cols-3 gap-gutter-sm mt-gutter-sm text-center">
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant"><p class="font-body text-body-sm text-on-surface-variant">Category</p><p id="jp-cat" class="font-label text-label-md"></p></div>
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant"><p class="font-body text-body-sm text-on-surface-variant">Deadline</p><p id="jp-deadline" class="font-label text-label-md"></p></div>
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant"><p class="font-body text-body-sm text-on-surface-variant">Members</p><p id="jp-members" class="font-label text-label-md"></p></div>
+            </div>
+            <div id="jp-placeholder" class="w-full max-w-md grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm mt-gutter-sm">
+
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-2">
+                <i data-lucide="user-round" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+                <span class="font-body text-body-sm text-on-surface-variant">Creator</span>
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-2">
+                <i data-lucide="target" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+                <span class="font-body text-body-sm text-on-surface-variant">Target</span>
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-2">
+                <i data-lucide="calendar-days" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+                <span class="font-body text-body-sm text-on-surface-variant">Deadline</span>
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col items-center gap-2">
+                <i data-lucide="users" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+                <span class="font-body text-body-sm text-on-surface-variant">Members</span>
+              </div>
+
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-variant mt-gutter-sm">
+              You'll be able to review the contribution details and group workspace before joining.
+            </p>
+
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-2 grid grid-cols-5 gap-1" aria-label="Mobile navigation">
+
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="layout-dashboard" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Home</span>
+      </a>
+
+      <a href="../my-groups/MyGroups.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Groups</span>
+      </a>
+
+      <a href="../create-group/CreateGroup.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="plus-circle" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Create</span>
+      </a>
+
+      <a href="../transactions/Transactions.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="receipt" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">History</span>
+      </a>
+
+      <a href="../profile/ProfileSettings.html" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-variant">
+        <i data-lucide="user" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-md">Profile</span>
+      </a>
+
+    </nav>
+
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/kolekt.js"></script>
+  <script>
+    const K = window.Kolekt;
+    function say(kind, title, body) {
+      const m = document.getElementById('join-message');
+      m.className = 'p-gutter-md rounded-lg flex items-start gap-gutter-sm ' + (kind === 'ok' ? 'bg-success-container text-on-success-container' : 'bg-accent-container text-on-accent-container');
+      document.getElementById('join-msg-title').textContent = title;
+      document.getElementById('join-msg-body').textContent = body || '';
+      m.setAttribute('role', kind === 'ok' ? 'status' : 'alert');
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) lucide.createIcons();
+      await K.requireAuth();
+      document.getElementById('join-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const input = document.getElementById('join-code-input');
+        const btn = event.target.querySelector('button[type=submit]');
+        const code = input.value.trim();
+        if (!code) { input.focus(); return; }
+        K.setBusy(btn, true, 'Sending...');
+        try {
+          const d = await K.api('/groups/join', { method: 'POST', body: { code } });
+          say('ok', 'Request sent. The owner needs to approve you.', 'You will get a notification when ' + d.group.name + ' responds.');
+          document.getElementById('jp-title').textContent = d.group.name;
+          document.getElementById('jp-desc').textContent = d.group.description || 'Waiting for the owner to approve your request.';
+          document.getElementById('jp-cat').textContent = K.LABELS.category[d.group.category] || '';
+          document.getElementById('jp-deadline').textContent = K.fmtDate(d.group.deadline);
+          document.getElementById('jp-members').textContent = d.group.memberCount;
+          document.getElementById('jp-stats').classList.remove('hidden');
+          document.getElementById('jp-placeholder').classList.add('hidden');
+          input.value = '';
+        } catch (e) {
+          const msg = e.code === 'NOT_FOUND' ? 'No group found with that code. Check it and try again.'
+            : e.code === 'CONFLICT' ? (e.message || 'You are already a member or have already requested to join.')
+            : e.code === 'FORBIDDEN' ? 'The owner declined your earlier request to join this group.'
+            : e.code === 'RATE_LIMITED' ? 'Too many attempts. Please wait a moment.'
+            : (e.message || 'Could not send your request.');
+          say('err', 'Could not join', msg);
+        } finally { K.setBusy(btn, false); }
+        document.getElementById('join-message').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+    });
+  </script>
+
+</body>
+</html>
